@@ -1,13 +1,20 @@
-# QC02 — Avaliação, responsável designado, avaliador, critérios e conclusão
+# QC02 — Quem foi designado e quem avaliou cada ideia, com quais critérios e qual conclusão?
+# Resultado esperado no caso Aurora: 6 linhas (uma por critério).
+# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
-SELECT ?ideia ?nomeIdeia ?designado ?nomeDesignado ?avaliacao ?nomeAvaliacao ?avaliador ?nomeAvaliador ?criterio ?nomeCriterio ?conclusao WHERE {
-  ?ideia a oinov:Ideia ; oinov:nome ?nomeIdeia .
-  OPTIONAL { ?ideia oinov:avaliadorDesignado ?designado . OPTIONAL { ?designado oinov:nome ?nomeDesignado } }
-  OPTIONAL {
-    ?ideia oinov:temAvaliacao ?avaliacao .
-    OPTIONAL { ?avaliacao oinov:nome ?nomeAvaliacao }
-    OPTIONAL { ?avaliacao oinov:avaliacaoPor ?avaliador . OPTIONAL { ?avaliador oinov:nome ?nomeAvaliador } }
-    OPTIONAL { ?avaliacao oinov:consideraCriterio ?criterio . OPTIONAL { ?criterio oinov:nome ?nomeCriterio } }
-    OPTIONAL { ?avaliacao oinov:nota ?conclusao }
-  }
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?ideia ?nomeIdeia ?nomeDesignado ?nomeAvaliacao ?nomeAvaliador ?nomeCriterio ?conclusao
+WHERE {
+  ?ideia rdf:type oinov:Ideia .
+  ?ideia oinov:nome ?nomeIdeia .
+  OPTIONAL { ?ideia oinov:avaliadorDesignado ?designado .
+             ?designado oinov:nome ?nomeDesignado . }
+  OPTIONAL { ?ideia oinov:temAvaliacao ?avaliacao .
+             ?avaliacao oinov:nome ?nomeAvaliacao .
+             ?avaliacao oinov:avaliacaoPor ?avaliador .
+             ?avaliador oinov:nome ?nomeAvaliador .
+             ?avaliacao oinov:consideraCriterio ?criterio .
+             ?criterio oinov:nome ?nomeCriterio .
+             ?avaliacao oinov:nota ?conclusao . }
 }
+ORDER BY ?nomeIdeia ?nomeCriterio

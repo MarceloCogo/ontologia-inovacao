@@ -1,8 +1,15 @@
-# QC08 — Organização, programa, campanha e desafio divulgados
+# QC08 — Que programa, campanha e desafio a organização mantém e divulga?
+# Resultado esperado no caso Aurora: 1 linha.
+# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
-SELECT ?organizacao ?nomeOrganizacao ?programa ?nomePrograma ?campanha ?nomeCampanha ?desafio ?nomeDesafio WHERE {
-  VALUES ?organizacao { oinov:Aurora }
-  ?organizacao oinov:nome ?nomeOrganizacao ; oinov:mantemPrograma ?programa .
-  OPTIONAL { ?programa oinov:nome ?nomePrograma }
-  OPTIONAL { ?programa oinov:promoveCampanha ?campanha . OPTIONAL { ?campanha oinov:nome ?nomeCampanha . OPTIONAL { ?campanha oinov:divulgaDesafio ?desafio . OPTIONAL { ?desafio oinov:nome ?nomeDesafio } } } }
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?nomeOrganizacao ?nomePrograma ?nomeCampanha ?nomeDesafio
+WHERE {
+  oinov:Aurora oinov:nome ?nomeOrganizacao .
+  oinov:Aurora oinov:mantemPrograma ?programa .
+  ?programa oinov:nome ?nomePrograma .
+  OPTIONAL { ?programa oinov:promoveCampanha ?campanha .
+             ?campanha oinov:nome ?nomeCampanha .
+             ?campanha oinov:divulgaDesafio ?desafio .
+             ?desafio oinov:nome ?nomeDesafio . }
 }

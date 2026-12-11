@@ -1,9 +1,16 @@
-# QC01 — Ideias para um desafio, proponente e campanha
+# QC01 — Que ideias respondem a um desafio, quem as propôs e em que campanha foram submetidas?
+# Resultado esperado no caso Aurora: 2 linhas.
+# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
-SELECT ?ideia ?nomeIdeia ?desafio ?nomeDesafio ?proponente ?nomeProponente ?campanha ?nomeCampanha WHERE {
-  VALUES ?desafio { oinov:DesafioAtendimento }
-  ?desafio oinov:nome ?nomeDesafio .
-  ?ideia a oinov:Ideia ; oinov:nome ?nomeIdeia ; oinov:respondeADesafio ?desafio ; oinov:propostaPor ?proponente .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?ideia ?nomeIdeia ?nomeDesafio ?proponente ?nomeProponente ?campanha ?nomeCampanha
+WHERE {
+  oinov:DesafioAtendimento oinov:nome ?nomeDesafio .
+  ?ideia rdf:type oinov:Ideia .
+  ?ideia oinov:nome ?nomeIdeia .
+  ?ideia oinov:respondeADesafio oinov:DesafioAtendimento .
+  ?ideia oinov:propostaPor ?proponente .
   ?proponente oinov:nome ?nomeProponente .
-  OPTIONAL { ?ideia oinov:submetidaNaCampanha ?campanha . OPTIONAL { ?campanha oinov:nome ?nomeCampanha } }
+  OPTIONAL { ?ideia oinov:submetidaNaCampanha ?campanha .
+             ?campanha oinov:nome ?nomeCampanha . }
 }

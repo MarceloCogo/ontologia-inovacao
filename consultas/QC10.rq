@@ -1,28 +1,32 @@
-# QC10 — Avaliação, critérios, decisão e medição no caso Aurora
+# QC10 — Para cada ideia da campanha da Aurora: avaliador, critérios, nota, decisão e, se houver, projeto, implantação e medição.
+# Resultado esperado no caso Aurora: 6 linhas (3 critérios × 2 ideias; a ideia em revisão fica sem projeto e medição).
+# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
-SELECT ?ideia ?avaliador ?criterio ?nota ?decisao ?projeto ?implantacao
-       ?metrica ?valor ?unidade ?periodo
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?ideia ?avaliador ?criterio ?nota ?decisao ?projeto ?implantacao ?metrica ?valor ?unidade ?periodo
 WHERE {
-  oinov:Aurora oinov:mantemPrograma/oinov:promoveCampanha ?campanha .
-  ?registro oinov:submetidaNaCampanha ?campanha ; oinov:nome ?ideia ;
-            oinov:temAvaliacao ?avaliacao .
-  ?avaliacao oinov:consideraCriterio/oinov:nome ?criterio ;
-             oinov:avaliacaoPor/oinov:nome ?avaliador ; oinov:nota ?nota .
-  OPTIONAL {
-    ?registro oinov:temDecisao ?deliberacao .
-    ?deliberacao oinov:decisaoConsideraAvaliacao ?avaliacao ;
-                 oinov:encaminhamentoDecidido ?decisao .
-  }
-  OPTIONAL {
-    ?registro oinov:originouProjeto ?piloto .
-    ?piloto oinov:nome ?projeto .
-    OPTIONAL {
-      ?piloto oinov:produzResultado ?resultado .
-      ?resultado oinov:observadoNaImplantacao/oinov:nome ?implantacao ;
-                 oinov:sustentadoPorMedicao ?medicao .
-      ?medicao oinov:metricaMedida ?metrica ; oinov:valorMedido ?valor ;
-               oinov:unidadeMedicao ?unidade ; oinov:periodoMedicao ?periodo .
-    }
-  }
+  oinov:Aurora oinov:mantemPrograma ?programa .
+  ?programa oinov:promoveCampanha ?campanha .
+  ?registro oinov:submetidaNaCampanha ?campanha .
+  ?registro oinov:nome ?ideia .
+  ?registro oinov:temAvaliacao ?avaliacao .
+  ?avaliacao oinov:consideraCriterio ?c .
+  ?c oinov:nome ?criterio .
+  ?avaliacao oinov:avaliacaoPor ?pessoa .
+  ?pessoa oinov:nome ?avaliador .
+  ?avaliacao oinov:nota ?nota .
+  OPTIONAL { ?registro oinov:temDecisao ?deliberacao .
+             ?deliberacao oinov:decisaoConsideraAvaliacao ?avaliacao .
+             ?deliberacao oinov:encaminhamentoDecidido ?decisao . }
+  OPTIONAL { ?registro oinov:originouProjeto ?piloto .
+             ?piloto oinov:nome ?projeto .
+             ?piloto oinov:produzResultado ?resultado .
+             ?resultado oinov:observadoNaImplantacao ?im .
+             ?im oinov:nome ?implantacao .
+             ?resultado oinov:sustentadoPorMedicao ?medicao .
+             ?medicao oinov:metricaMedida ?metrica .
+             ?medicao oinov:valorMedido ?valor .
+             ?medicao oinov:unidadeMedicao ?unidade .
+             ?medicao oinov:periodoMedicao ?periodo . }
 }
 ORDER BY ?ideia ?criterio

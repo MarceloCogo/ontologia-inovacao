@@ -1,11 +1,16 @@
-# QC05 — Resultados de cada projeto, valor e contexto de observação
+# QC05 — Que resultado cada projeto produziu, com que valor e em que implantação foi observado?
+# Resultado esperado no caso Aurora: 1 linha.
+# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
-SELECT ?projeto ?nomeProjeto ?resultado ?nomeResultado ?valor ?unidade ?implantacao ?nomeImplantacao ?periodo WHERE {
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?projeto ?nomeProjeto ?resultado ?nomeResultado ?valor ?unidade ?nomeImplantacao ?periodo
+WHERE {
   ?projeto oinov:produzResultado ?resultado .
-  OPTIONAL { ?projeto oinov:nome ?nomeProjeto }
-  OPTIONAL { ?resultado oinov:nome ?nomeResultado }
-  OPTIONAL { ?resultado oinov:valorPercentual ?valor }
-  OPTIONAL { ?resultado oinov:unidadeResultado ?unidade }
-  OPTIONAL { ?resultado oinov:observadoNaImplantacao ?implantacao . OPTIONAL { ?implantacao oinov:nome ?nomeImplantacao } }
-  OPTIONAL { ?resultado oinov:periodoObservado ?periodo }
+  ?projeto oinov:nome ?nomeProjeto .
+  ?resultado oinov:nome ?nomeResultado .
+  OPTIONAL { ?resultado oinov:valorPercentual ?valor . }
+  OPTIONAL { ?resultado oinov:unidadeResultado ?unidade . }
+  OPTIONAL { ?resultado oinov:observadoNaImplantacao ?implantacao .
+             ?implantacao oinov:nome ?nomeImplantacao . }
+  OPTIONAL { ?resultado oinov:periodoObservado ?periodo . }
 }

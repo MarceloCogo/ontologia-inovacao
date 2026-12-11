@@ -1,7 +1,14 @@
-# QC03 — Ideias que originaram projetos e soluções desenvolvidas
+# QC03 — Que ideias originaram projetos e que soluções esses projetos desenvolveram?
+# Resultado esperado no caso Aurora: 1 linha.
+# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
-SELECT ?ideia ?nomeIdeia ?projeto ?nomeProjeto ?solucao ?nomeSolucao WHERE {
-  ?ideia a oinov:Ideia ; oinov:nome ?nomeIdeia ; oinov:originouProjeto ?projeto .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?ideia ?nomeIdeia ?projeto ?nomeProjeto ?solucao ?nomeSolucao
+WHERE {
+  ?ideia rdf:type oinov:Ideia .
+  ?ideia oinov:nome ?nomeIdeia .
+  ?ideia oinov:originouProjeto ?projeto .
   ?projeto oinov:nome ?nomeProjeto .
-  OPTIONAL { ?projeto oinov:desenvolveSolucao ?solucao . OPTIONAL { ?solucao oinov:nome ?nomeSolucao } }
+  OPTIONAL { ?projeto oinov:desenvolveSolucao ?solucao .
+             ?solucao oinov:nome ?nomeSolucao . }
 }

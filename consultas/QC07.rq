@@ -1,12 +1,22 @@
-# QC07 — Solicitações de parecer e respostas recebidas
+# QC07 — Que pareceres foram pedidos durante a avaliação, por quem, a quem e quais foram respondidos?
+# Resultado esperado no caso Aurora: 2 linhas (um respondido, um pendente).
+# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
-SELECT ?avaliacao ?nomeAvaliacao ?pedido ?pergunta ?solicitante ?nomeSolicitante ?destinatario ?nomeDestinatario ?situacao ?parecer ?autor ?nomeAutor ?resposta WHERE {
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?nomeAvaliacao ?pergunta ?nomeSolicitante ?nomeDestinatario ?situacao ?nomeAutor ?resposta
+WHERE {
   ?ideia oinov:temAvaliacao ?avaliacao .
-  OPTIONAL { ?avaliacao oinov:nome ?nomeAvaliacao }
+  ?avaliacao oinov:nome ?nomeAvaliacao .
   ?avaliacao oinov:temSolicitacaoParecer ?pedido .
-  ?pedido oinov:descricao ?pergunta ; oinov:solicitadaPor ?solicitante ; oinov:dirigidaA ?destinatario ; oinov:situacaoPedido ?situacao .
-  OPTIONAL { ?solicitante oinov:nome ?nomeSolicitante }
-  OPTIONAL { ?destinatario oinov:nome ?nomeDestinatario }
-  OPTIONAL { ?parecer oinov:respondeASolicitacao ?pedido ; oinov:emitidoPor ?autor ; oinov:descricao ?resposta . OPTIONAL { ?autor oinov:nome ?nomeAutor } }
+  ?pedido oinov:descricao ?pergunta .
+  ?pedido oinov:solicitadaPor ?solicitante .
+  ?solicitante oinov:nome ?nomeSolicitante .
+  ?pedido oinov:dirigidaA ?destinatario .
+  ?destinatario oinov:nome ?nomeDestinatario .
+  ?pedido oinov:situacaoPedido ?situacao .
+  OPTIONAL { ?parecer oinov:respondeASolicitacao ?pedido .
+             ?parecer oinov:emitidoPor ?autor .
+             ?autor oinov:nome ?nomeAutor .
+             ?parecer oinov:descricao ?resposta . }
 }
-ORDER BY ?pedido
+ORDER BY ?situacao

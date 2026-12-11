@@ -1,13 +1,30 @@
-# QC09 — Rastreabilidade completa do resultado à organização
+# QC09 — Como rastrear um resultado até a implantação, a solução, o projeto, a ideia, a campanha, o programa e a organização?
+# Resultado esperado no caso Aurora: 1 linha.
+# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
-SELECT ?resultado ?nomeResultado ?valor ?unidade ?implantacao ?nomeImplantacao ?local ?solucao ?nomeSolucao ?projeto ?nomeProjeto ?ideia ?nomeIdeia ?desafio ?nomeDesafio ?campanha ?nomeCampanha ?programa ?nomePrograma ?organizacao ?nomeOrganizacao WHERE {
-  ?resultado a oinov:Resultado ; oinov:nome ?nomeResultado ; oinov:valorPercentual ?valor ; oinov:unidadeResultado ?unidade ; oinov:observadoNaImplantacao ?implantacao .
-  ?implantacao oinov:nome ?nomeImplantacao ; oinov:colocaEmUso ?solucao ; oinov:contextoDeUso ?local .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?nomeResultado ?valor ?unidade ?nomeImplantacao ?nomeSolucao ?nomeProjeto ?nomeIdeia ?nomeDesafio ?nomeCampanha ?nomePrograma ?nomeOrganizacao
+WHERE {
+  ?resultado rdf:type oinov:Resultado .
+  ?resultado oinov:nome ?nomeResultado .
+  ?resultado oinov:valorPercentual ?valor .
+  ?resultado oinov:unidadeResultado ?unidade .
+  ?resultado oinov:observadoNaImplantacao ?implantacao .
+  ?implantacao oinov:nome ?nomeImplantacao .
+  ?implantacao oinov:colocaEmUso ?solucao .
   ?solucao oinov:nome ?nomeSolucao .
-  ?projeto oinov:desenvolveSolucao ?solucao ; oinov:produzResultado ?resultado ; oinov:nome ?nomeProjeto .
-  ?ideia oinov:originouProjeto ?projeto ; oinov:respondeADesafio ?desafio ; oinov:submetidaNaCampanha ?campanha ; oinov:nome ?nomeIdeia .
+  ?projeto oinov:desenvolveSolucao ?solucao .
+  ?projeto oinov:produzResultado ?resultado .
+  ?projeto oinov:nome ?nomeProjeto .
+  ?ideia oinov:originouProjeto ?projeto .
+  ?ideia oinov:nome ?nomeIdeia .
+  ?ideia oinov:respondeADesafio ?desafio .
   ?desafio oinov:nome ?nomeDesafio .
-  ?campanha oinov:divulgaDesafio ?desafio ; oinov:nome ?nomeCampanha .
-  ?programa oinov:promoveCampanha ?campanha ; oinov:nome ?nomePrograma .
-  ?organizacao oinov:mantemPrograma ?programa ; oinov:nome ?nomeOrganizacao .
+  ?ideia oinov:submetidaNaCampanha ?campanha .
+  ?campanha oinov:divulgaDesafio ?desafio .
+  ?campanha oinov:nome ?nomeCampanha .
+  ?programa oinov:promoveCampanha ?campanha .
+  ?programa oinov:nome ?nomePrograma .
+  ?organizacao oinov:mantemPrograma ?programa .
+  ?organizacao oinov:nome ?nomeOrganizacao .
 }

@@ -1,7 +1,14 @@
-# QC04 — Participantes dos projetos e respectivos papéis
+# QC04 — Quem participa de cada projeto e com qual papel?
+# Resultado esperado no caso Aurora: 2 linhas.
+# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
-SELECT ?projeto ?nomeProjeto ?participante ?nomeParticipante ?papel WHERE {
-  ?projeto a oinov:ProjetoInovacao ; oinov:nome ?nomeProjeto ; oinov:temParticipacao ?participacao .
-  ?participacao oinov:participante ?participante ; oinov:papelNaParticipacao ?papel .
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?projeto ?nomeProjeto ?participante ?nomeParticipante ?papel
+WHERE {
+  ?projeto rdf:type oinov:ProjetoInovacao .
+  ?projeto oinov:nome ?nomeProjeto .
+  ?projeto oinov:temParticipacao ?participacao .
+  ?participacao oinov:participante ?participante .
+  ?participacao oinov:papelNaParticipacao ?papel .
   ?participante oinov:nome ?nomeParticipante .
 }
