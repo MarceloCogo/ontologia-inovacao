@@ -1,32 +1,32 @@
-# QC10 — Visão consolidada da campanha
-# Visão: para cada ideia, quem avaliou, por quais critérios, o que se decidiu e, se avançou, o projeto, a implantação e a medição.
-# No caso Aurora: 6 linhas — a triagem avançou e mediu 18%; o painel voltou para revisão e fica sem projeto (OPTIONAL).
+# QC10 — Ficha completa de cada ideia
+# Visão: para cada ideia, de qual empresa, desafio e campanha ela veio, quem propôs, quem avaliou, o que se decidiu e que resultado gerou.
+# No caso Aurora: 2 linhas — Triagem (Ana → Bruno): avançou, 18% de redução em Vitória; Painel (Bruno → Ana): voltou para revisão, sem resultado (OPTIONAL).
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-SELECT ?ideia ?avaliador ?criterio ?nota ?decisao ?projeto ?implantacao ?metrica ?valor ?unidade ?periodo
+SELECT ?ideia ?empresa ?desafio ?campanha ?proponente ?avaliador ?decisao ?resultado ?valor ?unidade ?implantacao
 WHERE {
-  oinov:Aurora oinov:mantemPrograma ?programa .
-  ?programa oinov:promoveCampanha ?campanha .
-  ?registro oinov:submetidaNaCampanha ?campanha .
-  ?registro oinov:nome ?ideia .
-  ?registro oinov:temAvaliacao ?avaliacao .
-  ?avaliacao oinov:consideraCriterio ?c .
-  ?c oinov:nome ?criterio .
-  ?avaliacao oinov:avaliacaoPor ?pessoa .
-  ?pessoa oinov:nome ?avaliador .
-  ?avaliacao oinov:nota ?nota .
-  OPTIONAL { ?registro oinov:temDecisao ?deliberacao .
-             ?deliberacao oinov:decisaoConsideraAvaliacao ?avaliacao .
-             ?deliberacao oinov:encaminhamentoDecidido ?decisao . }
-  OPTIONAL { ?registro oinov:originouProjeto ?piloto .
-             ?piloto oinov:nome ?projeto .
-             ?piloto oinov:produzResultado ?resultado .
-             ?resultado oinov:observadoNaImplantacao ?im .
-             ?im oinov:nome ?implantacao .
-             ?resultado oinov:sustentadoPorMedicao ?medicao .
-             ?medicao oinov:metricaMedida ?metrica .
-             ?medicao oinov:valorMedido ?valor .
-             ?medicao oinov:unidadeMedicao ?unidade .
-             ?medicao oinov:periodoMedicao ?periodo . }
+  ?i rdf:type oinov:Ideia .
+  ?i oinov:nome ?ideia .
+  ?i oinov:respondeADesafio ?d .
+  ?d oinov:nome ?desafio .
+  ?d oinov:desafioDeOrganizacao ?o .
+  ?o oinov:nome ?empresa .
+  ?i oinov:submetidaNaCampanha ?c .
+  ?c oinov:nome ?campanha .
+  ?i oinov:propostaPor ?pp .
+  ?pp oinov:nome ?proponente .
+  ?i oinov:temAvaliacao ?av .
+  ?av oinov:avaliacaoPor ?pa .
+  ?pa oinov:nome ?avaliador .
+  OPTIONAL { ?i oinov:temDecisao ?dc .
+             ?dc oinov:encaminhamentoDecidido ?decisao . }
+  OPTIONAL { ?i oinov:originouProjeto ?pj .
+             ?pj oinov:produzResultado ?r .
+             ?r oinov:nome ?resultado .
+             ?r oinov:sustentadoPorMedicao ?m .
+             ?m oinov:valorMedido ?valor .
+             ?m oinov:unidadeMedicao ?unidade .
+             ?r oinov:observadoNaImplantacao ?im .
+             ?im oinov:nome ?implantacao . }
 }
-ORDER BY ?ideia ?criterio
+ORDER BY ?ideia

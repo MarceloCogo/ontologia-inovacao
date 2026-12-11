@@ -1,7 +1,3 @@
-﻿ideia;avaliador;criterio;nota;decisao;projeto;implantacao;metrica;valor;unidade;periodo
-Painel de fila de atendimento;Ana;Impacto no tempo de atendimento;Detalhar a atualização dos dados antes de propor um piloto.;Revisar a ideia;;;;;;
-Painel de fila de atendimento;Ana;Qualidade dos dados;Detalhar a atualização dos dados antes de propor um piloto.;Revisar a ideia;;;;;;
-Painel de fila de atendimento;Ana;Viabilidade técnica;Detalhar a atualização dos dados antes de propor um piloto.;Revisar a ideia;;;;;;
-Triagem inteligente;Bruno;Esforço de implantação;Viável para piloto;Avançar para o piloto;Piloto de triagem;Piloto em operação em Vitória;Redução percentual do tempo médio de atendimento;18.0;%;Primeiro dia de operação do piloto, em comparação com o dia útil anterior
-Triagem inteligente;Bruno;Impacto no tempo de atendimento;Viável para piloto;Avançar para o piloto;Piloto de triagem;Piloto em operação em Vitória;Redução percentual do tempo médio de atendimento;18.0;%;Primeiro dia de operação do piloto, em comparação com o dia útil anterior
-Triagem inteligente;Bruno;Viabilidade técnica;Viável para piloto;Avançar para o piloto;Piloto de triagem;Piloto em operação em Vitória;Redução percentual do tempo médio de atendimento;18.0;%;Primeiro dia de operação do piloto, em comparação com o dia útil anterior
+﻿ideia;empresa;desafio;campanha;proponente;avaliador;decisao;resultado;valor;unidade;implantacao
+Painel de fila de atendimento;Empresa Aurora;Reduzir tempo de atendimento;Atendimento sem Espera — edição 2026;Bruno;Ana;Revisar a ideia;;;;
+Triagem inteligente;Empresa Aurora;Reduzir tempo de atendimento;Atendimento sem Espera — edição 2026;Ana;Bruno;Avançar para o piloto;Redução no tempo médio de atendimento;18.0;%;Piloto em operação em Vitória
