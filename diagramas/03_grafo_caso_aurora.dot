@@ -49,4 +49,11 @@ DesafioAtendimento -> IdeiaPainelFila [style=invis];
 MotorTriagem [label="Mecanismo de triagem automática de chamados", fillcolor="#E6F5EF"];
 PilotoTriagem -> MotorTriagem [label="desenvolveSolucao", constraint=false];
 ImplantacaoVitoria -> MotorTriagem [label="colocaEmUso"];
+Ana [label="Ana\n(colaboradora)", fillcolor="#FBEAF0", color="#993556"];
+Bruno [label="Bruno\n(colaborador)", fillcolor="#FBEAF0", color="#993556"];
+IdeiaTriagem -> Ana [label="propostaPor", color="#993556", fontcolor="#72243E"];
+IdeiaPainelFila -> Bruno [label="propostaPor", color="#993556", fontcolor="#72243E"];
+AvaliacaoViabilidade -> Bruno [label="avaliacaoPor", color="#993556", fontcolor="#72243E"];
+AvaliacaoPainelFila -> Ana [label="avaliacaoPor", color="#993556", fontcolor="#72243E"];
+ImplantacaoVitoria -> Bruno [label="responsavelPelaImplantacao", color="#993556", fontcolor="#72243E", constraint=false];
 }
