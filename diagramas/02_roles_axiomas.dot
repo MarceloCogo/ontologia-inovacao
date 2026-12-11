@@ -1,0 +1,38 @@
+digraph Roles {
+ graph [rankdir=LR, splines=true, overlap=false, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.8", fontname="Helvetica", fontsize=18, labelloc=t, label="Pessoas, responsabilidades e axiomas — classes do OWL"];
+ node [shape=box, style="rounded,filled", fillcolor="#F3F6FA", color="#60758A", fontname="Helvetica", fontsize=10, margin="0.16,0.10"];
+ edge [color="#526779", fontname="Helvetica", fontsize=9, arrowsize=0.7];
+ Pessoa [label="Pessoa"];
+ Colaborador [label="Colaborador"];
+ Avaliador [label="Avaliador\nclasse equivalente"];
+ Parecerista [label="Parecerista\nclasse equivalente"];
+ Avaliacao [label="Avaliacao"];
+ Parecer [label="Parecer"];
+ SolicitacaoParecer [label="SolicitacaoParecer"];
+ CriterioAvaliacao [label="CriterioAvaliacao"];
+ Ideia [label="Ideia"];
+ ProjetoInovacao [label="ProjetoInovacao"];
+ Participacao [label="Participacao"];
+ Colaborador -> Pessoa [label="rdfs:subClassOf"];
+ Pessoa -> Avaliador [label="Pessoa ∩ ∃ inverse(avaliacaoPor).Avaliacao", style=dashed, arrowhead=none];
+ Pessoa -> Parecerista [label="Pessoa ∩ ∃ inverse(emitidoPor).Parecer", style=dashed, arrowhead=none];
+ Ideia -> Avaliacao [label="temAvaliacao"];
+ Avaliacao -> Ideia [label="avaliaIdeia\n(inverseOf temAvaliacao; funcional)", color="#2A9D8F"];
+ Avaliacao -> CriterioAvaliacao [label="consideraCriterio"];
+ Avaliacao -> Colaborador [label="avaliacaoPor"];
+ Avaliacao -> SolicitacaoParecer [label="temSolicitacaoParecer"];
+ Parecer -> SolicitacaoParecer [label="respondeASolicitacao (funcional)"];
+ Parecer -> Pessoa [label="emitidoPor"];
+ Parecer -> SolicitacaoParecer [dir=none, style=dotted, color="#E76F51", label="disjuntas (owl:AllDisjointClasses\nentre as 17 classes de base)"];
+ ProjetoInovacao -> Participacao [label="temParticipacao"];
+ Participacao -> Colaborador [label="participante (funcional)"];
+
+ Organizacao [label="Organizacao\nOrganização (empresa)"];
+ Implantacao [label="Implantacao\nImplantação"];
+ Colaborador -> Organizacao [label="pertenceAOrganizacao"];
+ Ideia -> Colaborador [label="propostaPor"];
+ Ideia -> Colaborador [label="avaliadorDesignado"];
+ Implantacao -> Pessoa [label="responsavelPelaImplantacao"];
+ SolicitacaoParecer -> Pessoa [label="solicitadaPor"];
+ SolicitacaoParecer -> Pessoa [label="dirigidaA"];
+}

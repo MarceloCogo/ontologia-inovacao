@@ -1,0 +1,20 @@
+digraph Requests {
+ graph [rankdir=LR, splines=true, overlap=false, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.8", fontname="Helvetica", fontsize=18, labelloc=t, label="Avaliação e pareceres — um pedido respondido e outro pendente"];
+ node [shape=box, style="rounded,filled", fillcolor="#F3F6FA", color="#60758A", fontname="Helvetica", fontsize=10, margin="0.15,0.10"];
+ edge [color="#526779", fontname="Helvetica", fontsize=8, arrowsize=0.7];
+ Eval [label="Avaliação da triagem"];
+ Bruno [label="Bruno\nSolicitante"];
+ Carla [label="Carla\nDestinatária / parecerista"];
+ Diego [label="Diego\nDestinatário"];
+ Req1 [label="Pedido de integração\nStatus: respondido"];
+ Req2 [label="Pedido de privacidade\n(ampliação do piloto)\nStatus: aguardando resposta"];
+ Rep [label="Parecer de integração\nResposta: usar API de homologação"];
+ Eval -> Req1 [label="temSolicitacaoParecer"];
+ Eval -> Req2 [label="temSolicitacaoParecer"];
+ Req1 -> Bruno [label="solicitadaPor"];
+ Req2 -> Bruno [label="solicitadaPor"];
+ Req1 -> Carla [label="dirigidaA"];
+ Req2 -> Diego [label="dirigidaA"];
+ Rep -> Req1 [label="respondeASolicitacao"];
+ Rep -> Carla [label="emitidoPor"];
+}

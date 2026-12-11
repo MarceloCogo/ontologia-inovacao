@@ -1,0 +1,52 @@
+digraph Aurora {
+graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.65, ranksep=0.50, fontname="Helvetica", fontsize=21, labelloc=t, label="Caso Aurora | Dois percursos de intraempreendedorismo"];
+node [shape=box, style="rounded,filled", fillcolor="#EFF6FF", color="#55758F", fontname="Helvetica", fontsize=12, margin="0.16,0.11"];
+edge [color="#4D6174", fontname="Helvetica", fontsize=9, arrowsize=0.7];
+Aurora [label="Empresa Aurora", fillcolor="#EDF2F7"];
+AuroraInova [label="Aurora Inova", fillcolor="#EDF2F7"];
+AtendimentoSemEspera2026 [label="Atendimento sem Espera — edição 2026", fillcolor="#EDF2F7"];
+DesafioAtendimento [label="Reduzir tempo de atendimento", fillcolor="#EDF2F7"];
+Aurora -> AuroraInova [label="mantemPrograma"];
+AuroraInova -> AtendimentoSemEspera2026 [label="promoveCampanha"];
+AtendimentoSemEspera2026 -> DesafioAtendimento [label="divulgaDesafio"];
+IdeiaTriagem [label="Ideia: Triagem inteligente", fillcolor="#E6F5EF"];
+AvaliacaoViabilidade [label="Avaliação da triagem\nNota geral: Viável para piloto", fillcolor="#E6F5EF"];
+DecisaoPilotoTriagem [label="Decisão: Avançar para o piloto", fillcolor="#E6F5EF"];
+IdeiaTriagem -> DesafioAtendimento [label="respondeADesafio", constraint=false];
+IdeiaTriagem -> AvaliacaoViabilidade [label="temAvaliacao"];
+IdeiaTriagem -> DecisaoPilotoTriagem [label="temDecisao"];
+AvaliacaoViabilidade -> DecisaoPilotoTriagem [label="decisaoConsideraAvaliacao", dir=back];
+AvaliacaoViabilidade -> CriterioEsforcoImplantacao [label="consideraCriterio"];
+AvaliacaoViabilidade -> CriterioImpactoTempo [label="consideraCriterio"];
+AvaliacaoViabilidade -> CriterioViabilidade [label="consideraCriterio"];
+IdeiaPainelFila [label="Ideia: Painel de fila de atendimento", fillcolor="#FFF3DB"];
+AvaliacaoPainelFila [label="Avaliação do painel de fila\nNota geral: Detalhar a atualização dos dados\nantes de propor um piloto.", fillcolor="#FFF3DB"];
+DecisaoPainelFila [label="Decisão: Revisar a ideia", fillcolor="#FFF3DB"];
+IdeiaPainelFila -> DesafioAtendimento [label="respondeADesafio", constraint=false];
+IdeiaPainelFila -> AvaliacaoPainelFila [label="temAvaliacao"];
+IdeiaPainelFila -> DecisaoPainelFila [label="temDecisao"];
+AvaliacaoPainelFila -> DecisaoPainelFila [label="decisaoConsideraAvaliacao", dir=back];
+AvaliacaoPainelFila -> CriterioImpactoTempo [label="consideraCriterio"];
+AvaliacaoPainelFila -> CriterioQualidadeDados [label="consideraCriterio"];
+AvaliacaoPainelFila -> CriterioViabilidade [label="consideraCriterio"];
+CriterioEsforcoImplantacao [label="Esforço de implantação", fillcolor="#F2ECFA"];
+CriterioImpactoTempo [label="Impacto no tempo de atendimento", fillcolor="#F2ECFA"];
+CriterioQualidadeDados [label="Qualidade dos dados", fillcolor="#F2ECFA"];
+CriterioViabilidade [label="Viabilidade técnica", fillcolor="#F2ECFA"];
+PilotoTriagem [label="Piloto de triagem", fillcolor="#E6F5EF"];
+ReducaoTempo [label="Redução no tempo médio de atendimento", fillcolor="#E6F5EF"];
+ImplantacaoVitoria [label="Piloto em operação em Vitória", fillcolor="#E6F5EF"];
+MedicaoReducaoTempo [label="Medição didática: 18%\nRedução percentual do tempo médio de atendimento\nPrimeiro dia de operação do piloto,\nem comparação com o dia útil anterior", fillcolor="#D9F0EF"];
+IdeiaTriagem -> PilotoTriagem [label="originouProjeto"];
+PilotoTriagem -> ReducaoTempo [label="produzResultado"];
+ReducaoTempo -> ImplantacaoVitoria [label="observadoNaImplantacao"];
+ReducaoTempo -> MedicaoReducaoTempo [label="sustentadoPorMedicao"];
+{rank=same; IdeiaTriagem; IdeiaPainelFila;}
+DesafioAtendimento -> IdeiaTriagem [style=invis];
+DesafioAtendimento -> IdeiaPainelFila [style=invis];
+{rank=same; AvaliacaoViabilidade; AvaliacaoPainelFila;}
+{rank=same; DecisaoPilotoTriagem; DecisaoPainelFila;}
+MotorTriagem [label="Mecanismo de triagem automática de chamados", fillcolor="#E6F5EF"];
+PilotoTriagem -> MotorTriagem [label="desenvolveSolucao", constraint=false];
+ImplantacaoVitoria -> MotorTriagem [label="colocaEmUso"];
+}

@@ -18,6 +18,23 @@ Ontologia operacional em OWL 2 para o processo de inovação corporativa, no rec
 - `docs/ontologia-inovacao.ttl` e `docs/ontologia-inovacao.owl` — a ontologia (Turtle e RDF/XML, mesmo grafo).
 - `docs/index.html` — documentação HTML gerada com `pylode docs/ontologia-inovacao.ttl -o docs/index.html`.
 - `consultas/` — consultas SPARQL QC01 a QC10 e o resultado da QC10 em CSV.
+- `diagramas/` — diagramas em Graphviz: fonte `.dot` e saídas `.svg` e `.pdf`. Para regerar: `dot -Tsvg arquivo.dot -o arquivo.svg`.
+
+## Diagramas
+
+### Classes e relações do processo
+![Classes e relações do processo de inovação](diagramas/01_fluxo_classes.svg)
+
+### Pessoas, responsabilidades e axiomas
+`Avaliador` e `Parecerista` são classes definidas, e seus membros são inferidos pelo raciocinador. Este diagrama e o anterior cobrem, juntos, as 29 propriedades de objeto.
+
+![Pessoas, papéis e axiomas](diagramas/02_roles_axiomas.svg)
+
+### Caso Aurora: dois percursos de intraempreendedorismo
+![Instâncias do caso Aurora](diagramas/03_grafo_caso_aurora.svg)
+
+### Avaliação e pareceres
+![Pedidos de parecer: um respondido e outro pendente](diagramas/04_grafo_pareceres.svg)
 
 ## Números da versão 1.0.0
 

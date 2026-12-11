@@ -1,0 +1,35 @@
+digraph Model {
+ graph [rankdir=LR, splines=polyline, overlap=false, bgcolor="white", pad="0.3", nodesep="0.55", ranksep="0.85", fontname="Helvetica", fontsize=17, labelloc=t, label="Relações do processo de inovação — classes do OWL"];
+ node [shape=box, style="rounded,filled", fillcolor="#F3F6FA", color="#60758A", fontname="Helvetica", fontsize=10, margin="0.16,0.10"];
+ edge [color="#526779", fontname="Helvetica", fontsize=8, arrowsize=0.7];
+ Organizacao [label="Organizacao\nOrganização (empresa)"];
+ ProgramaInovacao [label="ProgramaInovacao\nPrograma"];
+ Campanha [label="Campanha"];
+ Desafio [label="Desafio"];
+ Ideia [label="Ideia"];
+ Avaliacao [label="Avaliacao\nAvaliação"];
+ ProjetoInovacao [label="ProjetoInovacao\nProjeto"];
+ Solucao [label="Solucao\nSolução"];
+ Implantacao [label="Implantacao\nImplantação"];
+ Resultado [label="Resultado"];
+ Organizacao -> ProgramaInovacao [label="mantemPrograma"];
+ ProgramaInovacao -> Campanha [label="promoveCampanha"];
+ Campanha -> Desafio [label="divulgaDesafio"];
+ Desafio -> Ideia [label="respondeADesafio", dir=back];
+ Ideia -> Campanha [label="submetidaNaCampanha", constraint=false];
+ Ideia -> Avaliacao [label="temAvaliacao", constraint=false];
+ Ideia -> ProjetoInovacao [label="originouProjeto"];
+ ProjetoInovacao -> Solucao [label="desenvolveSolucao"];
+ Implantacao -> Solucao [label="colocaEmUso", constraint=false];
+ ProjetoInovacao -> Resultado [label="produzResultado", constraint=false];
+ Resultado -> Implantacao [label="observadoNaImplantacao", constraint=false];
+ Desafio -> Organizacao [label="desafioDeOrganizacao", constraint=false, style=dashed];
+
+ DecisaoSobreIdeia [label="Decisão sobre a ideia\nencaminhamentoDecidido"];
+ CriterioAvaliacao [label="Critério de avaliação"];
+ Medicao [label="Medição\nmétrica, valor, unidade e período"];
+ Ideia -> DecisaoSobreIdeia [label="temDecisao"];
+ DecisaoSobreIdeia -> Avaliacao [label="decisaoConsideraAvaliacao"];
+ Avaliacao -> CriterioAvaliacao [label="consideraCriterio"];
+ Resultado -> Medicao [label="sustentadoPorMedicao"];
+}
