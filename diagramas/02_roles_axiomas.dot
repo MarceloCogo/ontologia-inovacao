@@ -13,7 +13,7 @@ digraph Roles {
  Ideia [label="Ideia"];
  ProjetoInovacao [label="ProjetoInovacao"];
  Participacao [label="Participacao"];
- Colaborador -> Pessoa [label="rdfs:subClassOf"];
+ Colaborador -> Pessoa [label="subclasse de", arrowhead=empty, arrowsize=1.1];
  Pessoa -> Avaliador [label="pessoa que realizou\nalguma avaliação", style=dashed, arrowhead=none];
  Pessoa -> Parecerista [label="pessoa que emitiu\nalgum parecer", style=dashed, arrowhead=none];
  Ideia -> Avaliacao [label="temAvaliacao"];

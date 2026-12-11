@@ -53,9 +53,9 @@
 <!-- Colaborador&#45;&gt;Pessoa -->
 <g id="edge1" class="edge">
 <title>Colaborador&#45;&gt;Pessoa</title>
-<path fill="none" stroke="#526779" d="M638.95,-254.05C682.01,-233.81 753.21,-199.58 813,-167.12 834.15,-155.64 857.32,-141.91 875.77,-130.69"/>
-<polygon fill="#526779" stroke="#526779" points="877.13,-132.72 881.83,-126.98 874.58,-128.54 877.13,-132.72"/>
-<text text-anchor="middle" x="749" y="-232.92" font-family="Helvetica,sans-Serif" font-size="9.00">rdfs:subClassOf</text>
+<path fill="none" stroke="#526779" d="M638.95,-254.05C682.01,-233.81 753.21,-199.58 813,-167.12 832.86,-156.34 854.51,-143.57 872.35,-132.76"/>
+<polygon fill="none" stroke="#526779" points="874.44,-135.99 881.83,-126.98 870.44,-129.42 874.44,-135.99"/>
+<text text-anchor="middle" x="749" y="-232.92" font-family="Helvetica,sans-Serif" font-size="9.00">subclasse de</text>
 </g>
 <!-- Organizacao -->
 <g id="node12" class="node">
