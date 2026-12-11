@@ -21,6 +21,30 @@ Ontologia operacional em OWL 2 para o processo de inovação corporativa, no rec
 - `apresentacao/` — slides do seminário em PDF ([ver no navegador](apresentacao/Apresentacao_Ontologia_Inovacao.pdf)).
 - `diagramas/` — diagramas em Graphviz: fonte `.dot` e saídas `.svg` e `.pdf`. Para regerar: `dot -Tsvg arquivo.dot -o arquivo.svg`.
 
+## Método e fontes
+
+**Método:** SABiO, *Systematic Approach for Building Ontologies* (Falbo, 2014): propósito e escopo, questões de competência, captura e formalização, implementação em OWL (Protégé), testes com o raciocinador HermiT e com consultas SPARQL, e documentação segundo o *ontology-pub-bp*.
+
+**Fontes de domínio**
+- Manual de Oslo (OECD/Eurostat, 2018): definição de inovação.
+- ISO 56000 e ISO 56002: vocabulário e sistema de gestão da inovação.
+- ISO 56007: gestão de oportunidades e ideias.
+- ISO 56008: mensuração de operações de inovação.
+- Adams, Bessant e Phelps (2006) e Desouza et al. (2009): processo de inovação e mensuração.
+
+**Vocabulários reutilizados:** RDFS e OWL 2, Dublin Core (`dc:`), DCMI Metadata Terms (`dcterms:`) e VANN (`vann:`).
+
+## Referências
+
+- ADAMS, R.; BESSANT, J.; PHELPS, R. Innovation management measurement: a review. *International Journal of Management Reviews*, v. 8, n. 1, p. 21–47, 2006. https://doi.org/10.1111/j.1468-2370.2006.00119.x
+- ALMEIDA, J. P. A. *Ontology Publication Best Practices*. GitHub. https://github.com/jpalmeida/ontology-pub-bp
+- DESOUZA, K. C. et al. Crafting organizational innovation processes. *Innovation: Management, Policy & Practice*, v. 11, n. 1, p. 6–33, 2009. https://doi.org/10.5172/impp.453.11.1.6
+- FALBO, R. A. SABiO: Systematic Approach for Building Ontologies. In: *ONTO.COM/ODISE@FOIS 2014*. CEUR Workshop Proceedings, v. 1301, 2014. https://ceur-ws.org/Vol-1301/ontocomodise2014_2.pdf
+- ISO. *ISO 56000:2025; ISO 56002:2019; ISO 56007:2023; ISO 56008:2024* — Innovation management. Genebra: ISO.
+- OECD; EUROSTAT. *Oslo Manual 2018: guidelines for collecting, reporting and using data on innovation*. 4. ed. Paris: OECD Publishing; Luxembourg: Eurostat, 2018. https://doi.org/10.1787/9789264304604-en
+- W3C. *OWL 2 Web Ontology Language: Document Overview*. 2. ed. W3C Recommendation, 2012. https://www.w3.org/TR/owl2-overview/
+- W3C. *SPARQL 1.1 Query Language*. W3C Recommendation, 2013. https://www.w3.org/TR/sparql11-query/
+
 ## Diagramas
 
 ### Classes e relações do processo
