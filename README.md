@@ -18,7 +18,7 @@ Ontologia operacional em OWL 2 para o processo de inovação corporativa, no rec
 - `docs/ontologia-inovacao.ttl` e `docs/ontologia-inovacao.owl` — a ontologia (Turtle e RDF/XML, mesmo grafo).
 - `docs/index.html` — documentação HTML gerada com `pylode docs/ontologia-inovacao.ttl -o docs/index.html`.
 - `consultas/` — consultas SPARQL QC01 a QC10 e o resultado da QC10 em CSV.
-- `apresentacao/` — slides do seminário em PDF ([ver no navegador](apresentacao/Apresentacao_Ontologia_Inovacao.pdf)) e em PowerPoint.
+- `apresentacao/` — slides do seminário em PDF ([ver no navegador](apresentacao/Apresentacao_Ontologia_Inovacao.pdf)).
 - `diagramas/` — diagramas em Graphviz: fonte `.dot` e saídas `.svg` e `.pdf`. Para regerar: `dot -Tsvg arquivo.dot -o arquivo.svg`.
 
 ## Diagramas
