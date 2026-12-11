@@ -4,8 +4,8 @@ digraph Roles {
  edge [color="#526779", fontname="Helvetica", fontsize=9, arrowsize=0.7];
  Pessoa [label="Pessoa"];
  Colaborador [label="Colaborador"];
- Avaliador [label="Avaliador\nclasse equivalente"];
- Parecerista [label="Parecerista\nclasse equivalente"];
+ Avaliador [label="Avaliador\n(inferido pelo raciocinador)"];
+ Parecerista [label="Parecerista\n(inferido pelo raciocinador)"];
  Avaliacao [label="Avaliacao"];
  Parecer [label="Parecer"];
  SolicitacaoParecer [label="SolicitacaoParecer"];
@@ -14,18 +14,18 @@ digraph Roles {
  ProjetoInovacao [label="ProjetoInovacao"];
  Participacao [label="Participacao"];
  Colaborador -> Pessoa [label="rdfs:subClassOf"];
- Pessoa -> Avaliador [label="Pessoa ∩ ∃ inverse(avaliacaoPor).Avaliacao", style=dashed, arrowhead=none];
- Pessoa -> Parecerista [label="Pessoa ∩ ∃ inverse(emitidoPor).Parecer", style=dashed, arrowhead=none];
+ Pessoa -> Avaliador [label="pessoa que realizou\nalguma avaliação", style=dashed, arrowhead=none];
+ Pessoa -> Parecerista [label="pessoa que emitiu\nalgum parecer", style=dashed, arrowhead=none];
  Ideia -> Avaliacao [label="temAvaliacao"];
- Avaliacao -> Ideia [label="avaliaIdeia\n(inverseOf temAvaliacao; funcional)", color="#2A9D8F"];
+ Avaliacao -> Ideia [label="avaliaIdeia\n(inversa de temAvaliacao)", color="#2A9D8F"];
  Avaliacao -> CriterioAvaliacao [label="consideraCriterio"];
  Avaliacao -> Colaborador [label="avaliacaoPor"];
  Avaliacao -> SolicitacaoParecer [label="temSolicitacaoParecer"];
- Parecer -> SolicitacaoParecer [label="respondeASolicitacao (funcional)"];
+ Parecer -> SolicitacaoParecer [label="respondeASolicitacao"];
  Parecer -> Pessoa [label="emitidoPor"];
- Parecer -> SolicitacaoParecer [dir=none, style=dotted, color="#E76F51", label="disjuntas (owl:AllDisjointClasses\nentre as 17 classes de base)"];
+ Parecer -> SolicitacaoParecer [dir=none, style=dotted, color="#E76F51", label="classes disjuntas"];
  ProjetoInovacao -> Participacao [label="temParticipacao"];
- Participacao -> Colaborador [label="participante (funcional)"];
+ Participacao -> Colaborador [label="participante"];
 
  Organizacao [label="Organizacao\nOrganização (empresa)"];
  Implantacao [label="Implantacao\nImplantação"];
