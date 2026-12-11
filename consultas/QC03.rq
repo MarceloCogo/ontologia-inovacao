@@ -1,6 +1,6 @@
-# QC03 — Que ideias originaram projetos e que soluções esses projetos desenvolveram?
-# Resultado esperado no caso Aurora: 1 linha.
-# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
+# QC03 — Ideias que saíram do papel
+# Visão: quais ideias viraram projeto e que solução esse projeto desenvolveu.
+# No caso Aurora: 1 linha — Triagem inteligente → Piloto de triagem → Motor de triagem de chamados.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?ideia ?nomeIdeia ?projeto ?nomeProjeto ?solucao ?nomeSolucao

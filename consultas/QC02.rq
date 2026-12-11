@@ -1,6 +1,6 @@
-# QC02 — Quem foi designado e quem avaliou cada ideia, com quais critérios e qual conclusão?
-# Resultado esperado no caso Aurora: 6 linhas (uma por critério).
-# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
+# QC02 — Como cada ideia foi avaliada
+# Visão do comitê: quem estava designado, quem de fato avaliou, quais critérios usou e qual foi a conclusão.
+# No caso Aurora: 6 linhas, uma por critério (3 para cada ideia). Bruno avaliou a triagem; Ana, o painel.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?ideia ?nomeIdeia ?nomeDesignado ?nomeAvaliacao ?nomeAvaliador ?nomeCriterio ?conclusao

@@ -1,6 +1,6 @@
-# QC07 — Que pareceres foram pedidos durante a avaliação, por quem, a quem e quais foram respondidos?
-# Resultado esperado no caso Aurora: 2 linhas (um respondido, um pendente).
-# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
+# QC07 — Consulta a especialistas durante a avaliação
+# Visão: o que o avaliador perguntou, a quem, e se a resposta já chegou.
+# No caso Aurora: 2 linhas — integração respondida por Carla; privacidade da ampliação ainda pendente com Diego.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?nomeAvaliacao ?pergunta ?nomeSolicitante ?nomeDestinatario ?situacao ?nomeAutor ?resposta

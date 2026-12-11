@@ -1,6 +1,6 @@
-# QC04 — Quem participa de cada projeto e com qual papel?
-# Resultado esperado no caso Aurora: 2 linhas.
-# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
+# QC04 — Quem trabalha em cada projeto
+# Visão: as pessoas envolvidas no projeto e o papel de cada uma (participação registrada como relação própria).
+# No caso Aurora: 2 linhas — Ana, responsável pela ideia; Bruno, avaliador e apoio técnico.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?projeto ?nomeProjeto ?participante ?nomeParticipante ?papel

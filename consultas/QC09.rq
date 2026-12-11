@@ -1,6 +1,6 @@
-# QC09 — Como rastrear um resultado até a implantação, a solução, o projeto, a ideia, a campanha, o programa e a organização?
-# Resultado esperado no caso Aurora: 1 linha.
-# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
+# QC09 — Rastreabilidade completa do resultado
+# Visão: parte do resultado medido e volta até a origem — implantação, solução, projeto, ideia, desafio, campanha, programa e organização.
+# No caso Aurora: 1 linha ligando os 18% em Vitória até a Empresa Aurora.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?nomeResultado ?valor ?unidade ?nomeImplantacao ?nomeSolucao ?nomeProjeto ?nomeIdeia ?nomeDesafio ?nomeCampanha ?nomePrograma ?nomeOrganizacao

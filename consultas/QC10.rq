@@ -1,6 +1,6 @@
-# QC10 — Para cada ideia da campanha da Aurora: avaliador, critérios, nota, decisão e, se houver, projeto, implantação e medição.
-# Resultado esperado no caso Aurora: 6 linhas (3 critérios × 2 ideias; a ideia em revisão fica sem projeto e medição).
-# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
+# QC10 — Visão consolidada da campanha
+# Visão: para cada ideia, quem avaliou, por quais critérios, o que se decidiu e, se avançou, o projeto, a implantação e a medição.
+# No caso Aurora: 6 linhas — a triagem avançou e mediu 18%; o painel voltou para revisão e fica sem projeto (OPTIONAL).
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?ideia ?avaliador ?criterio ?nota ?decisao ?projeto ?implantacao ?metrica ?valor ?unidade ?periodo

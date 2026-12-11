@@ -1,6 +1,6 @@
-# QC01 — Que ideias respondem a um desafio, quem as propôs e em que campanha foram submetidas?
-# Resultado esperado no caso Aurora: 2 linhas.
-# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
+# QC01 — Ideias por desafio
+# Visão: o funil de entrada do programa. Quais ideias chegaram para um desafio, quem as propôs e por qual campanha.
+# No caso Aurora: 2 ideias para 'Reduzir tempo de atendimento' — Triagem inteligente (Ana) e Painel de fila (Bruno).
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?ideia ?nomeIdeia ?nomeDesafio ?proponente ?nomeProponente ?campanha ?nomeCampanha

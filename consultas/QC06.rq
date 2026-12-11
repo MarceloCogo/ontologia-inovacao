@@ -1,6 +1,6 @@
-# QC06 — Onde, quando e sob responsabilidade de quem a solução entrou em uso?
-# Resultado esperado no caso Aurora: 1 linha.
-# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
+# QC06 — A solução entrando em uso
+# Visão: onde, quando e sob responsabilidade de quem a solução foi colocada em operação.
+# No caso Aurora: 1 linha — equipe de atendimento de Vitória, 25/11/2026, responsável Bruno.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?nomeProjeto ?nomeSolucao ?nomeImplantacao ?local ?inicio ?nomeResponsavel

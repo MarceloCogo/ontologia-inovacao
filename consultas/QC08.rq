@@ -1,6 +1,6 @@
-# QC08 — Que programa, campanha e desafio a organização mantém e divulga?
-# Resultado esperado no caso Aurora: 1 linha.
-# Para executar no Snap SPARQL (Protégé): apague estas linhas de comentário.
+# QC08 — Como a empresa organiza a inovação
+# Visão: a estrutura que dá origem às ideias — organização → programa → campanha → desafio.
+# No caso Aurora: 1 linha — Empresa Aurora → Aurora Inova → Atendimento sem Espera 2026 → Reduzir tempo de atendimento.
 PREFIX oinov: <https://purl.org/ontologia-inovacao#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?nomeOrganizacao ?nomePrograma ?nomeCampanha ?nomeDesafio
