@@ -1,0 +1,8 @@
+# QC08 — Organização, programa, campanha e desafio divulgados
+PREFIX oinov: <https://purl.org/ontologia-inovacao#>
+SELECT ?organizacao ?nomeOrganizacao ?programa ?nomePrograma ?campanha ?nomeCampanha ?desafio ?nomeDesafio WHERE {
+  VALUES ?organizacao { oinov:Aurora }
+  ?organizacao oinov:nome ?nomeOrganizacao ; oinov:mantemPrograma ?programa .
+  OPTIONAL { ?programa oinov:nome ?nomePrograma }
+  OPTIONAL { ?programa oinov:promoveCampanha ?campanha . OPTIONAL { ?campanha oinov:nome ?nomeCampanha . OPTIONAL { ?campanha oinov:divulgaDesafio ?desafio . OPTIONAL { ?desafio oinov:nome ?nomeDesafio } } } }
+}

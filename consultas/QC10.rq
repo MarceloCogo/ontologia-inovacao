@@ -1,0 +1,28 @@
+# QC10 — Avaliação, critérios, decisão e medição no caso Aurora
+PREFIX oinov: <https://purl.org/ontologia-inovacao#>
+SELECT ?ideia ?avaliador ?criterio ?nota ?decisao ?projeto ?implantacao
+       ?metrica ?valor ?unidade ?periodo
+WHERE {
+  oinov:Aurora oinov:mantemPrograma/oinov:promoveCampanha ?campanha .
+  ?registro oinov:submetidaNaCampanha ?campanha ; oinov:nome ?ideia ;
+            oinov:temAvaliacao ?avaliacao .
+  ?avaliacao oinov:consideraCriterio/oinov:nome ?criterio ;
+             oinov:avaliacaoPor/oinov:nome ?avaliador ; oinov:nota ?nota .
+  OPTIONAL {
+    ?registro oinov:temDecisao ?deliberacao .
+    ?deliberacao oinov:decisaoConsideraAvaliacao ?avaliacao ;
+                 oinov:encaminhamentoDecidido ?decisao .
+  }
+  OPTIONAL {
+    ?registro oinov:originouProjeto ?piloto .
+    ?piloto oinov:nome ?projeto .
+    OPTIONAL {
+      ?piloto oinov:produzResultado ?resultado .
+      ?resultado oinov:observadoNaImplantacao/oinov:nome ?implantacao ;
+                 oinov:sustentadoPorMedicao ?medicao .
+      ?medicao oinov:metricaMedida ?metrica ; oinov:valorMedido ?valor ;
+               oinov:unidadeMedicao ?unidade ; oinov:periodoMedicao ?periodo .
+    }
+  }
+}
+ORDER BY ?ideia ?criterio

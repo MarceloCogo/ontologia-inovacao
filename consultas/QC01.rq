@@ -1,0 +1,9 @@
+# QC01 — Ideias para um desafio, proponente e campanha
+PREFIX oinov: <https://purl.org/ontologia-inovacao#>
+SELECT ?ideia ?nomeIdeia ?desafio ?nomeDesafio ?proponente ?nomeProponente ?campanha ?nomeCampanha WHERE {
+  VALUES ?desafio { oinov:DesafioAtendimento }
+  ?desafio oinov:nome ?nomeDesafio .
+  ?ideia a oinov:Ideia ; oinov:nome ?nomeIdeia ; oinov:respondeADesafio ?desafio ; oinov:propostaPor ?proponente .
+  ?proponente oinov:nome ?nomeProponente .
+  OPTIONAL { ?ideia oinov:submetidaNaCampanha ?campanha . OPTIONAL { ?campanha oinov:nome ?nomeCampanha } }
+}

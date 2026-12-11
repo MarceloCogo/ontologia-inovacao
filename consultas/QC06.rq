@@ -1,0 +1,9 @@
+# QC06 — Local, data e responsável pela implantação da solução
+PREFIX oinov: <https://purl.org/ontologia-inovacao#>
+SELECT ?projeto ?nomeProjeto ?solucao ?nomeSolucao ?implantacao ?nomeImplantacao ?local ?inicio ?responsavel ?nomeResponsavel WHERE {
+  ?projeto oinov:desenvolveSolucao ?solucao ; oinov:nome ?nomeProjeto .
+  ?solucao oinov:nome ?nomeSolucao .
+  ?implantacao oinov:colocaEmUso ?solucao ; oinov:contextoDeUso ?local ; oinov:dataEntradaEmUso ?inicio .
+  OPTIONAL { ?implantacao oinov:nome ?nomeImplantacao }
+  OPTIONAL { ?implantacao oinov:responsavelPelaImplantacao ?responsavel . OPTIONAL { ?responsavel oinov:nome ?nomeResponsavel } }
+}

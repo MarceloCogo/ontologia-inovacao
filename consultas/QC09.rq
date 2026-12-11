@@ -1,0 +1,13 @@
+# QC09 — Rastreabilidade completa do resultado à organização
+PREFIX oinov: <https://purl.org/ontologia-inovacao#>
+SELECT ?resultado ?nomeResultado ?valor ?unidade ?implantacao ?nomeImplantacao ?local ?solucao ?nomeSolucao ?projeto ?nomeProjeto ?ideia ?nomeIdeia ?desafio ?nomeDesafio ?campanha ?nomeCampanha ?programa ?nomePrograma ?organizacao ?nomeOrganizacao WHERE {
+  ?resultado a oinov:Resultado ; oinov:nome ?nomeResultado ; oinov:valorPercentual ?valor ; oinov:unidadeResultado ?unidade ; oinov:observadoNaImplantacao ?implantacao .
+  ?implantacao oinov:nome ?nomeImplantacao ; oinov:colocaEmUso ?solucao ; oinov:contextoDeUso ?local .
+  ?solucao oinov:nome ?nomeSolucao .
+  ?projeto oinov:desenvolveSolucao ?solucao ; oinov:produzResultado ?resultado ; oinov:nome ?nomeProjeto .
+  ?ideia oinov:originouProjeto ?projeto ; oinov:respondeADesafio ?desafio ; oinov:submetidaNaCampanha ?campanha ; oinov:nome ?nomeIdeia .
+  ?desafio oinov:nome ?nomeDesafio .
+  ?campanha oinov:divulgaDesafio ?desafio ; oinov:nome ?nomeCampanha .
+  ?programa oinov:promoveCampanha ?campanha ; oinov:nome ?nomePrograma .
+  ?organizacao oinov:mantemPrograma ?programa ; oinov:nome ?nomeOrganizacao .
+}

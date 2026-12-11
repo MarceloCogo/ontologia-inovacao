@@ -1,0 +1,12 @@
+# QC07 — Solicitações de parecer e respostas recebidas
+PREFIX oinov: <https://purl.org/ontologia-inovacao#>
+SELECT ?avaliacao ?nomeAvaliacao ?pedido ?pergunta ?solicitante ?nomeSolicitante ?destinatario ?nomeDestinatario ?situacao ?parecer ?autor ?nomeAutor ?resposta WHERE {
+  ?ideia oinov:temAvaliacao ?avaliacao .
+  OPTIONAL { ?avaliacao oinov:nome ?nomeAvaliacao }
+  ?avaliacao oinov:temSolicitacaoParecer ?pedido .
+  ?pedido oinov:descricao ?pergunta ; oinov:solicitadaPor ?solicitante ; oinov:dirigidaA ?destinatario ; oinov:situacaoPedido ?situacao .
+  OPTIONAL { ?solicitante oinov:nome ?nomeSolicitante }
+  OPTIONAL { ?destinatario oinov:nome ?nomeDestinatario }
+  OPTIONAL { ?parecer oinov:respondeASolicitacao ?pedido ; oinov:emitidoPor ?autor ; oinov:descricao ?resposta . OPTIONAL { ?autor oinov:nome ?nomeAutor } }
+}
+ORDER BY ?pedido

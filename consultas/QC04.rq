@@ -1,0 +1,7 @@
+# QC04 — Participantes dos projetos e respectivos papéis
+PREFIX oinov: <https://purl.org/ontologia-inovacao#>
+SELECT ?projeto ?nomeProjeto ?participante ?nomeParticipante ?papel WHERE {
+  ?projeto a oinov:ProjetoInovacao ; oinov:nome ?nomeProjeto ; oinov:temParticipacao ?participacao .
+  ?participacao oinov:participante ?participante ; oinov:papelNaParticipacao ?papel .
+  ?participante oinov:nome ?nomeParticipante .
+}

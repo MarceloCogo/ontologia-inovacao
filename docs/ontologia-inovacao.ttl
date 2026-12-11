@@ -1,0 +1,702 @@
+@prefix oinov: <https://purl.org/ontologia-inovacao#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+#################################################################
+# Metadados da ontologia
+#################################################################
+
+<https://purl.org/ontologia-inovacao> a owl:Ontology ;
+    rdfs:label "Ontologia do Processo de Inovação Corporativa"@pt-BR ;
+    dc:creator "Marcelo Côgo" ;
+    dc:title "Ontologia do Processo de Inovação Corporativa"@pt-BR ;
+    dcterms:bibliographicCitation "CÔGO, Marcelo. Ontologia do Processo de Inovação Corporativa. Versão 1.0.0. Vitória: UFES, 2026. Disponível em: https://purl.org/ontologia-inovacao." ;
+    dcterms:created "2026-11-06"^^xsd:date ;
+    dcterms:language "pt-BR" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-11"^^xsd:date ;
+    dcterms:publisher "Universidade Federal do Espírito Santo (UFES)" ;
+    dcterms:source <https://ceur-ws.org/Vol-1301/ontocomodise2014_2.pdf> ;
+    vann:preferredNamespacePrefix "oinov" ;
+    vann:preferredNamespaceUri "https://purl.org/ontologia-inovacao#"^^xsd:anyURI ;
+    rdfs:comment "Ontologia operacional em OWL 2 para representar o processo de inovação corporativa no recorte do intraempreendedorismo: programas, campanhas e desafios da organização; ideias propostas por colaboradores; avaliações com critérios e pareceres; decisões de encaminhamento; projetos, soluções, implantações, resultados e medições. Inclui o caso fictício Empresa Aurora como exemplo de instanciação. Desenvolvida com base no SABiO para a disciplina Ontologias e Grafos de Conhecimento (UFES, 2026). Como citar: CÔGO, Marcelo. Ontologia do Processo de Inovação Corporativa. Versão 1.0.0. UFES, 2026. Licença: CC BY 4.0. Repositório: https://github.com/MarceloCogo/ontologia-inovacao."@pt-BR ;
+    rdfs:seeAlso <https://github.com/MarceloCogo/ontologia-inovacao> ;
+    owl:versionIRI <https://purl.org/ontologia-inovacao/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+
+#################################################################
+# Classes
+#################################################################
+
+oinov:Avaliador a owl:Class ;
+    rdfs:label "Avaliador"@pt-BR ;
+    rdfs:comment "Pessoa que realizou ao menos uma avaliação. Classe definida (Pessoa e inverso de avaliacaoPor algum Avaliacao); seus membros são inferidos pelo raciocinador."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( oinov:Pessoa [ a owl:Restriction ;
+                        owl:onProperty [ owl:inverseOf oinov:avaliacaoPor ] ;
+                        owl:someValuesFrom oinov:Avaliacao ] ) ] .
+
+oinov:Campanha a owl:Class ;
+    rdfs:label "Campanha"@pt-BR ;
+    rdfs:comment "Mobilização delimitada para receber propostas em torno de desafios divulgados."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Colaborador a owl:Class ;
+    rdfs:label "Colaborador"@pt-BR ;
+    rdfs:comment "Pessoa vinculada à organização que pode propor, avaliar ou desenvolver ideias."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:subClassOf oinov:Pessoa .
+
+oinov:CriterioAvaliacao a owl:Class ;
+    rdfs:label "Critério de avaliação"@pt-BR ;
+    rdfs:comment "Aspecto considerado na avaliação de ideias, como viabilidade técnica ou impacto esperado."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:DecisaoSobreIdeia a owl:Class ;
+    rdfs:label "Decisão sobre a ideia"@pt-BR ;
+    rdfs:comment "Registro da deliberação sobre o encaminhamento de uma ideia."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Desafio a owl:Class ;
+    rdfs:label "Desafio"@pt-BR ;
+    rdfs:comment "Problema ou objetivo divulgado pela organização para orientar a proposição de ideias."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Ideia a owl:Class ;
+    rdfs:label "Ideia"@pt-BR ;
+    rdfs:comment "Proposta apresentada por um colaborador em resposta a um desafio."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Implantacao a owl:Class ;
+    rdfs:label "Implantação"@pt-BR ;
+    rdfs:comment "Colocação de uma solução em uso em um contexto determinado."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Medicao a owl:Class ;
+    rdfs:label "Medição"@pt-BR ;
+    rdfs:comment "Registro de um valor observado para uma métrica em um período de observação."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Organizacao a owl:Class ;
+    rdfs:label "Organização"@pt-BR ;
+    rdfs:comment "Empresa ou instituição em que ocorrem as iniciativas internas de inovação e à qual os colaboradores estão vinculados."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Parecerista a owl:Class ;
+    rdfs:label "Parecerista"@pt-BR ;
+    rdfs:comment "Pessoa que emitiu ao menos um parecer. Classe definida (Pessoa e inverso de emitidoPor algum Parecer); seus membros são inferidos pelo raciocinador."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( oinov:Pessoa [ a owl:Restriction ;
+                        owl:onProperty [ owl:inverseOf oinov:emitidoPor ] ;
+                        owl:someValuesFrom oinov:Parecer ] ) ] .
+
+oinov:Participacao a owl:Class ;
+    rdfs:label "Participação"@pt-BR ;
+    rdfs:comment "Vínculo reificado entre um colaborador e um projeto, que registra o papel exercido por ele."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:ProgramaInovacao a owl:Class ;
+    rdfs:label "Programa de inovação"@pt-BR ;
+    rdfs:comment "Iniciativa organizacional que dá continuidade às ações de inovação e pode promover campanhas."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:ProjetoInovacao a owl:Class ;
+    rdfs:label "Projeto de inovação"@pt-BR ;
+    rdfs:comment "Esforço organizado, originado de uma ideia, para desenvolver uma solução."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Resultado a owl:Class ;
+    rdfs:label "Resultado"@pt-BR ;
+    rdfs:comment "Efeito observado de um projeto, associado à implantação em que foi observado e à medição que o sustenta."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:SolicitacaoParecer a owl:Class ;
+    rdfs:label "Solicitação de parecer"@pt-BR ;
+    rdfs:comment "Pedido de opinião especializada feito durante uma avaliação."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Solucao a owl:Class ;
+    rdfs:label "Solução"@pt-BR ;
+    rdfs:comment "Produto, serviço ou processo desenvolvido para uso em resposta a uma necessidade."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Avaliacao a owl:Class ;
+    rdfs:label "Avaliação"@pt-BR ;
+    rdfs:comment "Registro da apreciação de uma ideia por um colaborador, segundo um ou mais critérios."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Parecer a owl:Class ;
+    rdfs:label "Parecer"@pt-BR ;
+    rdfs:comment "Resposta especializada a uma solicitação de parecer."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+oinov:Pessoa a owl:Class ;
+    rdfs:label "Pessoa"@pt-BR ;
+    rdfs:comment "Ser humano que participa do processo de inovação, interno ou externo à organização, como um especialista consultado."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> .
+
+#################################################################
+# Propriedades de objeto
+#################################################################
+
+oinov:avaliacaoPor a owl:ObjectProperty ;
+    rdfs:label "avaliação realizada por"@pt-BR ;
+    rdfs:comment "Indica o colaborador que realizou a avaliação."@pt-BR ;
+    rdfs:domain oinov:Avaliacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Colaborador .
+
+oinov:avaliadorDesignado a owl:ObjectProperty ;
+    rdfs:label "avaliador designado"@pt-BR ;
+    rdfs:comment "Colaborador designado para avaliar a ideia, inclusive antes do registro da avaliação."@pt-BR ;
+    rdfs:domain oinov:Ideia ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Colaborador .
+
+oinov:colocaEmUso a owl:ObjectProperty ;
+    rdfs:label "coloca em uso"@pt-BR ;
+    rdfs:comment "Indica a solução colocada em uso pela implantação."@pt-BR ;
+    rdfs:domain oinov:Implantacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Solucao .
+
+oinov:consideraCriterio a owl:ObjectProperty ;
+    rdfs:label "considera critério"@pt-BR ;
+    rdfs:comment "Indica um critério considerado na avaliação. Uma avaliação pode considerar vários critérios."@pt-BR ;
+    rdfs:domain oinov:Avaliacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:CriterioAvaliacao .
+
+oinov:decisaoConsideraAvaliacao a owl:ObjectProperty ;
+    rdfs:label "decisão considera avaliação"@pt-BR ;
+    rdfs:comment "Indica a avaliação considerada na decisão."@pt-BR ;
+    rdfs:domain oinov:DecisaoSobreIdeia ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Avaliacao .
+
+oinov:desafioDeOrganizacao a owl:ObjectProperty ;
+    rdfs:label "desafio da organização"@pt-BR ;
+    rdfs:comment "Indica a organização que formulou o desafio."@pt-BR ;
+    rdfs:domain oinov:Desafio ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Organizacao .
+
+oinov:desenvolveSolucao a owl:ObjectProperty ;
+    rdfs:label "desenvolve solução"@pt-BR ;
+    rdfs:comment "Indica a solução desenvolvida pelo projeto."@pt-BR ;
+    rdfs:domain oinov:ProjetoInovacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Solucao .
+
+oinov:dirigidaA a owl:ObjectProperty ;
+    rdfs:label "dirigida a"@pt-BR ;
+    rdfs:comment "Indica a pessoa a quem o pedido de parecer foi dirigido."@pt-BR ;
+    rdfs:domain oinov:SolicitacaoParecer ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Pessoa .
+
+oinov:divulgaDesafio a owl:ObjectProperty ;
+    rdfs:label "divulga desafio"@pt-BR ;
+    rdfs:comment "Indica um desafio divulgado pela campanha."@pt-BR ;
+    rdfs:domain oinov:Campanha ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Desafio .
+
+oinov:emitidoPor a owl:ObjectProperty ;
+    rdfs:label "emitido por"@pt-BR ;
+    rdfs:comment "Indica a pessoa que emitiu o parecer."@pt-BR ;
+    rdfs:domain oinov:Parecer ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Pessoa .
+
+oinov:mantemPrograma a owl:ObjectProperty ;
+    rdfs:label "mantém programa"@pt-BR ;
+    rdfs:comment "Indica um programa de inovação mantido pela organização."@pt-BR ;
+    rdfs:domain oinov:Organizacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:ProgramaInovacao .
+
+oinov:observadoNaImplantacao a owl:ObjectProperty ;
+    rdfs:label "observado na implantação"@pt-BR ;
+    rdfs:comment "Indica a implantação em que o resultado foi observado."@pt-BR ;
+    rdfs:domain oinov:Resultado ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Implantacao .
+
+oinov:originouProjeto a owl:ObjectProperty ;
+    rdfs:label "originou projeto"@pt-BR ;
+    rdfs:comment "Indica o projeto originado a partir da ideia."@pt-BR ;
+    rdfs:domain oinov:Ideia ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:ProjetoInovacao .
+
+oinov:participante a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "participante"@pt-BR ;
+    rdfs:comment "Indica o colaborador de uma participação. Cada participação tem um único participante (propriedade funcional)."@pt-BR ;
+    rdfs:domain oinov:Participacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Colaborador .
+
+oinov:pertenceAOrganizacao a owl:ObjectProperty ;
+    rdfs:label "pertence à organização"@pt-BR ;
+    rdfs:comment "Vincula o colaborador à organização em que atua."@pt-BR ;
+    rdfs:domain oinov:Colaborador ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Organizacao .
+
+oinov:produzResultado a owl:ObjectProperty ;
+    rdfs:label "produz resultado"@pt-BR ;
+    rdfs:comment "Indica um resultado produzido pelo projeto."@pt-BR ;
+    rdfs:domain oinov:ProjetoInovacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Resultado .
+
+oinov:promoveCampanha a owl:ObjectProperty ;
+    rdfs:label "promove campanha"@pt-BR ;
+    rdfs:comment "Indica uma campanha promovida pelo programa de inovação."@pt-BR ;
+    rdfs:domain oinov:ProgramaInovacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Campanha .
+
+oinov:propostaPor a owl:ObjectProperty ;
+    rdfs:label "proposta por"@pt-BR ;
+    rdfs:comment "Indica o colaborador que propôs a ideia."@pt-BR ;
+    rdfs:domain oinov:Ideia ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Colaborador .
+
+oinov:respondeADesafio a owl:ObjectProperty ;
+    rdfs:label "responde ao desafio"@pt-BR ;
+    rdfs:comment "Indica o desafio ao qual a ideia responde."@pt-BR ;
+    rdfs:domain oinov:Ideia ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Desafio .
+
+oinov:respondeASolicitacao a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "responde à solicitação"@pt-BR ;
+    rdfs:comment "Indica o pedido ao qual o parecer responde. Cada parecer responde a um único pedido (propriedade funcional)."@pt-BR ;
+    rdfs:domain oinov:Parecer ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:SolicitacaoParecer .
+
+oinov:responsavelPelaImplantacao a owl:ObjectProperty ;
+    rdfs:label "responsável pela implantação"@pt-BR ;
+    rdfs:comment "Indica a pessoa responsável pela implantação da solução."@pt-BR ;
+    rdfs:domain oinov:Implantacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Pessoa .
+
+oinov:solicitadaPor a owl:ObjectProperty ;
+    rdfs:label "solicitada por"@pt-BR ;
+    rdfs:comment "Indica a pessoa que fez o pedido de parecer."@pt-BR ;
+    rdfs:domain oinov:SolicitacaoParecer ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Pessoa .
+
+oinov:submetidaNaCampanha a owl:ObjectProperty ;
+    rdfs:label "submetida na campanha"@pt-BR ;
+    rdfs:comment "Indica a campanha em que a ideia foi submetida."@pt-BR ;
+    rdfs:domain oinov:Ideia ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Campanha .
+
+oinov:sustentadoPorMedicao a owl:ObjectProperty ;
+    rdfs:label "sustentado por medição"@pt-BR ;
+    rdfs:comment "Indica a medição que sustenta o resultado."@pt-BR ;
+    rdfs:domain oinov:Resultado ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Medicao .
+
+oinov:temAvaliacao a owl:ObjectProperty ;
+    rdfs:label "tem avaliação"@pt-BR ;
+    rdfs:comment "Liga a ideia às avaliações que recebeu. Inversa de avaliaIdeia."@pt-BR ;
+    rdfs:domain oinov:Ideia ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Avaliacao ;
+    owl:inverseOf oinov:avaliaIdeia .
+
+oinov:temDecisao a owl:ObjectProperty ;
+    rdfs:label "tem decisão"@pt-BR ;
+    rdfs:comment "Liga a ideia às decisões registradas sobre seu encaminhamento."@pt-BR ;
+    rdfs:domain oinov:Ideia ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:DecisaoSobreIdeia .
+
+oinov:temParticipacao a owl:ObjectProperty ;
+    rdfs:label "tem participação"@pt-BR ;
+    rdfs:comment "Liga o projeto às participações dos colaboradores."@pt-BR ;
+    rdfs:domain oinov:ProjetoInovacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Participacao .
+
+oinov:temSolicitacaoParecer a owl:ObjectProperty ;
+    rdfs:label "tem solicitação de parecer"@pt-BR ;
+    rdfs:comment "Liga a avaliação aos pedidos de parecer feitos durante ela."@pt-BR ;
+    rdfs:domain oinov:Avaliacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:SolicitacaoParecer .
+
+oinov:avaliaIdeia a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "avalia ideia"@pt-BR ;
+    rdfs:comment "Indica a ideia avaliada. Cada avaliação se refere a uma única ideia (propriedade funcional)."@pt-BR ;
+    rdfs:domain oinov:Avaliacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range oinov:Ideia .
+
+#################################################################
+# Propriedades de dados
+#################################################################
+
+oinov:contextoDeUso a owl:DatatypeProperty ;
+    rdfs:label "contexto de uso"@pt-BR ;
+    rdfs:comment "Local ou equipe em que a solução foi colocada em uso."@pt-BR ;
+    rdfs:domain oinov:Implantacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:dataEmissao a owl:DatatypeProperty ;
+    rdfs:label "data de emissão"@pt-BR ;
+    rdfs:comment "Data e hora em que o parecer foi emitido."@pt-BR ;
+    rdfs:domain oinov:Parecer ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:dateTime .
+
+oinov:dataEntradaEmUso a owl:DatatypeProperty ;
+    rdfs:label "data de entrada em uso"@pt-BR ;
+    rdfs:comment "Data e hora em que a solução entrou em uso."@pt-BR ;
+    rdfs:domain oinov:Implantacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:dateTime .
+
+oinov:dataSolicitacao a owl:DatatypeProperty ;
+    rdfs:label "data da solicitação"@pt-BR ;
+    rdfs:comment "Data e hora em que o pedido de parecer foi feito."@pt-BR ;
+    rdfs:domain oinov:SolicitacaoParecer ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:dateTime .
+
+oinov:descricao a owl:DatatypeProperty ;
+    rdfs:label "descrição"@pt-BR ;
+    rdfs:comment "Descrição textual livre de um indivíduo."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:encaminhamentoDecidido a owl:DatatypeProperty ;
+    rdfs:label "encaminhamento decidido"@pt-BR ;
+    rdfs:comment "Encaminhamento decidido para a ideia, como avançar para piloto ou revisar."@pt-BR ;
+    rdfs:domain oinov:DecisaoSobreIdeia ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:metricaMedida a owl:DatatypeProperty ;
+    rdfs:label "métrica medida"@pt-BR ;
+    rdfs:comment "Descrição da métrica medida."@pt-BR ;
+    rdfs:domain oinov:Medicao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:nome a owl:DatatypeProperty ;
+    rdfs:label "nome"@pt-BR ;
+    rdfs:comment "Nome ou título legível de um indivíduo."@pt-BR ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:nota a owl:DatatypeProperty ;
+    rdfs:label "nota"@pt-BR ;
+    rdfs:comment "Apreciação geral textual da avaliação. Não é uma nota numérica."@pt-BR ;
+    rdfs:domain oinov:Avaliacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:papelNaParticipacao a owl:DatatypeProperty ;
+    rdfs:label "papel na participação"@pt-BR ;
+    rdfs:comment "Papel exercido pelo colaborador no projeto."@pt-BR ;
+    rdfs:domain oinov:Participacao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:periodoMedicao a owl:DatatypeProperty ;
+    rdfs:label "período da medição"@pt-BR ;
+    rdfs:comment "Período a que a medição se refere."@pt-BR ;
+    rdfs:domain oinov:Medicao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:periodoObservado a owl:DatatypeProperty ;
+    rdfs:label "período observado"@pt-BR ;
+    rdfs:comment "Período em que o resultado foi observado."@pt-BR ;
+    rdfs:domain oinov:Resultado ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:situacaoPedido a owl:DatatypeProperty ;
+    rdfs:label "situação do pedido"@pt-BR ;
+    rdfs:comment "Situação do pedido de parecer, como Respondido ou Aguardando resposta."@pt-BR ;
+    rdfs:domain oinov:SolicitacaoParecer ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:unidadeMedicao a owl:DatatypeProperty ;
+    rdfs:label "unidade da medição"@pt-BR ;
+    rdfs:comment "Unidade em que o valor medido é expresso."@pt-BR ;
+    rdfs:domain oinov:Medicao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:unidadeResultado a owl:DatatypeProperty ;
+    rdfs:label "unidade do resultado"@pt-BR ;
+    rdfs:comment "Unidade em que o valor do resultado é expresso."@pt-BR ;
+    rdfs:domain oinov:Resultado ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:string .
+
+oinov:valorMedido a owl:DatatypeProperty ;
+    rdfs:label "valor medido"@pt-BR ;
+    rdfs:comment "Valor observado para a métrica."@pt-BR ;
+    rdfs:domain oinov:Medicao ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:decimal .
+
+oinov:valorPercentual a owl:DatatypeProperty ;
+    rdfs:label "valor percentual"@pt-BR ;
+    rdfs:comment "Valor percentual resumido do resultado. O registro detalhado fica na medição associada por sustentadoPorMedicao."@pt-BR ;
+    rdfs:domain oinov:Resultado ;
+    rdfs:isDefinedBy <https://purl.org/ontologia-inovacao> ;
+    rdfs:range xsd:decimal .
+
+#################################################################
+# Axiomas gerais
+#################################################################
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( oinov:Organizacao oinov:Pessoa oinov:ProgramaInovacao oinov:Campanha oinov:Desafio oinov:Ideia oinov:Avaliacao oinov:CriterioAvaliacao oinov:SolicitacaoParecer oinov:Parecer oinov:DecisaoSobreIdeia oinov:ProjetoInovacao oinov:Participacao oinov:Solucao oinov:Implantacao oinov:Resultado oinov:Medicao ) .
+
+#################################################################
+# Indivíduos — caso fictício Empresa Aurora
+#################################################################
+
+oinov:ParecerIntegracao a owl:NamedIndividual,
+        oinov:Parecer ;
+    rdfs:label "Parecer sobre integração"@pt-BR ;
+    oinov:dataEmissao "2026-11-24T14:00:00-03:00"^^xsd:dateTime ;
+    oinov:descricao "A integração é viável se o piloto usar a API de homologação." ;
+    oinov:emitidoPor oinov:Carla ;
+    oinov:nome "Parecer sobre integração" ;
+    oinov:respondeASolicitacao oinov:PedidoIntegracao .
+
+oinov:AuroraInova a owl:NamedIndividual,
+        oinov:ProgramaInovacao ;
+    rdfs:label "Aurora Inova"@pt-BR ;
+    oinov:nome "Aurora Inova" ;
+    oinov:promoveCampanha oinov:AtendimentoSemEspera2026 .
+
+oinov:CriterioEsforcoImplantacao a owl:NamedIndividual,
+        oinov:CriterioAvaliacao ;
+    rdfs:label "Esforço de implantação"@pt-BR ;
+    oinov:nome "Esforço de implantação" .
+
+oinov:CriterioQualidadeDados a owl:NamedIndividual,
+        oinov:CriterioAvaliacao ;
+    rdfs:label "Qualidade dos dados"@pt-BR ;
+    oinov:nome "Qualidade dos dados" .
+
+oinov:DecisaoPainelFila a owl:NamedIndividual,
+        oinov:DecisaoSobreIdeia ;
+    rdfs:label "Decisão de revisar a ideia do painel de fila"@pt-BR ;
+    oinov:decisaoConsideraAvaliacao oinov:AvaliacaoPainelFila ;
+    oinov:encaminhamentoDecidido "Revisar a ideia" ;
+    oinov:nome "Decisão de revisar a ideia do painel de fila" .
+
+oinov:DecisaoPilotoTriagem a owl:NamedIndividual,
+        oinov:DecisaoSobreIdeia ;
+    rdfs:label "Decisão de avançar para o piloto de triagem"@pt-BR ;
+    oinov:decisaoConsideraAvaliacao oinov:AvaliacaoViabilidade ;
+    oinov:encaminhamentoDecidido "Avançar para o piloto" ;
+    oinov:nome "Decisão de avançar para o piloto de triagem" .
+
+oinov:Diego a owl:NamedIndividual,
+        oinov:Pessoa ;
+    rdfs:label "Diego"@pt-BR ;
+    oinov:nome "Diego" .
+
+oinov:IdeiaPainelFila a owl:NamedIndividual,
+        oinov:Ideia ;
+    rdfs:label "Painel de fila de atendimento"@pt-BR ;
+    oinov:avaliadorDesignado oinov:Ana ;
+    oinov:descricao "Exibir o volume de chamados em espera por equipe." ;
+    oinov:nome "Painel de fila de atendimento" ;
+    oinov:propostaPor oinov:Bruno ;
+    oinov:respondeADesafio oinov:DesafioAtendimento ;
+    oinov:submetidaNaCampanha oinov:AtendimentoSemEspera2026 ;
+    oinov:temAvaliacao oinov:AvaliacaoPainelFila ;
+    oinov:temDecisao oinov:DecisaoPainelFila .
+
+oinov:IdeiaTriagem a owl:NamedIndividual,
+        oinov:Ideia ;
+    rdfs:label "Triagem inteligente"@pt-BR ;
+    oinov:avaliadorDesignado oinov:Bruno ;
+    oinov:descricao "Aplicar triagem automatizada para encaminhar solicitações" ;
+    oinov:nome "Triagem inteligente" ;
+    oinov:originouProjeto oinov:PilotoTriagem ;
+    oinov:propostaPor oinov:Ana ;
+    oinov:respondeADesafio oinov:DesafioAtendimento ;
+    oinov:submetidaNaCampanha oinov:AtendimentoSemEspera2026 ;
+    oinov:temAvaliacao oinov:AvaliacaoViabilidade ;
+    oinov:temDecisao oinov:DecisaoPilotoTriagem .
+
+oinov:ImplantacaoVitoria a owl:NamedIndividual,
+        oinov:Implantacao ;
+    rdfs:label "Piloto em operação em Vitória"@pt-BR ;
+    oinov:colocaEmUso oinov:MotorTriagem ;
+    oinov:contextoDeUso "Equipe de atendimento de Vitória" ;
+    oinov:dataEntradaEmUso "2026-11-25T08:00:00-03:00"^^xsd:dateTime ;
+    oinov:nome "Piloto em operação em Vitória" ;
+    oinov:responsavelPelaImplantacao oinov:Bruno .
+
+oinov:MedicaoReducaoTempo a owl:NamedIndividual,
+        oinov:Medicao ;
+    rdfs:label "Medição da variação do tempo médio de atendimento"@pt-BR ;
+    rdfs:comment "Registro didático baseado no resultado já informado no cenário. O grafo não fornece valores brutos nem fonte de coleta."@pt-BR ;
+    oinov:metricaMedida "Redução percentual do tempo médio de atendimento" ;
+    oinov:nome "Medição da variação do tempo médio de atendimento" ;
+    oinov:periodoMedicao "Primeiro dia de operação do piloto, em comparação com o dia útil anterior" ;
+    oinov:unidadeMedicao "%" ;
+    oinov:valorMedido 18.0 .
+
+oinov:ParticipacaoAna a owl:NamedIndividual,
+        oinov:Participacao ;
+    rdfs:label "Participação de Ana no piloto de triagem"@pt-BR ;
+    oinov:nome "Participação de Ana no piloto de triagem" ;
+    oinov:papelNaParticipacao "Responsável pela ideia" ;
+    oinov:participante oinov:Ana .
+
+oinov:ParticipacaoBruno a owl:NamedIndividual,
+        oinov:Participacao ;
+    rdfs:label "Participação de Bruno no piloto de triagem"@pt-BR ;
+    oinov:nome "Participação de Bruno no piloto de triagem" ;
+    oinov:papelNaParticipacao "Avaliador e apoio técnico" ;
+    oinov:participante oinov:Bruno .
+
+oinov:PedidoPrivacidade a owl:NamedIndividual,
+        oinov:SolicitacaoParecer ;
+    rdfs:label "Solicitação de parecer sobre privacidade na ampliação do piloto"@pt-BR ;
+    oinov:dataSolicitacao "2026-11-24T15:00:00-03:00"^^xsd:dateTime ;
+    oinov:descricao "Quais dados pessoais devem ser mascarados antes de ampliar o piloto para outras equipes?" ;
+    oinov:dirigidaA oinov:Diego ;
+    oinov:nome "Solicitação de parecer sobre privacidade na ampliação do piloto" ;
+    oinov:situacaoPedido "Aguardando resposta" ;
+    oinov:solicitadaPor oinov:Bruno .
+
+oinov:PilotoTriagem a owl:NamedIndividual,
+        oinov:ProjetoInovacao ;
+    rdfs:label "Piloto de triagem"@pt-BR ;
+    oinov:desenvolveSolucao oinov:MotorTriagem ;
+    oinov:nome "Piloto de triagem" ;
+    oinov:produzResultado oinov:ReducaoTempo ;
+    oinov:temParticipacao oinov:ParticipacaoAna,
+        oinov:ParticipacaoBruno .
+
+oinov:ReducaoTempo a owl:NamedIndividual,
+        oinov:Resultado ;
+    rdfs:label "Redução no tempo médio de atendimento"@pt-BR ;
+    oinov:descricao "Redução observada no cenário ilustrativo" ;
+    oinov:nome "Redução no tempo médio de atendimento" ;
+    oinov:observadoNaImplantacao oinov:ImplantacaoVitoria ;
+    oinov:periodoObservado "Primeiro dia de operação do piloto, em comparação com o dia útil anterior" ;
+    oinov:sustentadoPorMedicao oinov:MedicaoReducaoTempo ;
+    oinov:unidadeResultado "%" ;
+    oinov:valorPercentual 18.0 .
+
+oinov:AvaliacaoPainelFila a owl:NamedIndividual,
+        oinov:Avaliacao ;
+    rdfs:label "Avaliação do painel de fila"@pt-BR ;
+    oinov:avaliaIdeia oinov:IdeiaPainelFila ;
+    oinov:avaliacaoPor oinov:Ana ;
+    oinov:consideraCriterio oinov:CriterioImpactoTempo,
+        oinov:CriterioQualidadeDados,
+        oinov:CriterioViabilidade ;
+    oinov:nome "Avaliação do painel de fila" ;
+    oinov:nota "Detalhar a atualização dos dados antes de propor um piloto." .
+
+oinov:AvaliacaoViabilidade a owl:NamedIndividual,
+        oinov:Avaliacao ;
+    rdfs:label "Avaliação da triagem"@pt-BR ;
+    oinov:avaliaIdeia oinov:IdeiaTriagem ;
+    oinov:avaliacaoPor oinov:Bruno ;
+    oinov:consideraCriterio oinov:CriterioEsforcoImplantacao,
+        oinov:CriterioImpactoTempo,
+        oinov:CriterioViabilidade ;
+    oinov:nome "Avaliação da triagem" ;
+    oinov:nota "Viável para piloto" ;
+    oinov:temSolicitacaoParecer oinov:PedidoIntegracao,
+        oinov:PedidoPrivacidade .
+
+oinov:Carla a owl:NamedIndividual,
+        oinov:Pessoa ;
+    rdfs:label "Carla"@pt-BR ;
+    oinov:nome "Carla" .
+
+oinov:CriterioImpactoTempo a owl:NamedIndividual,
+        oinov:CriterioAvaliacao ;
+    rdfs:label "Impacto no tempo de atendimento"@pt-BR ;
+    oinov:nome "Impacto no tempo de atendimento" .
+
+oinov:CriterioViabilidade a owl:NamedIndividual,
+        oinov:CriterioAvaliacao ;
+    rdfs:label "Viabilidade técnica"@pt-BR ;
+    oinov:nome "Viabilidade técnica" .
+
+oinov:MotorTriagem a owl:NamedIndividual,
+        oinov:Solucao ;
+    rdfs:label "Mecanismo de triagem automática de chamados"@pt-BR ;
+    oinov:nome "Mecanismo de triagem automática de chamados" .
+
+oinov:PedidoIntegracao a owl:NamedIndividual,
+        oinov:SolicitacaoParecer ;
+    rdfs:label "Solicitação de parecer sobre integração"@pt-BR ;
+    oinov:dataSolicitacao "2026-11-23T09:00:00-03:00"^^xsd:dateTime ;
+    oinov:descricao "Como integrar a triagem ao sistema de atendimento?" ;
+    oinov:dirigidaA oinov:Carla ;
+    oinov:nome "Solicitação de parecer sobre integração" ;
+    oinov:situacaoPedido "Respondido" ;
+    oinov:solicitadaPor oinov:Bruno .
+
+oinov:AtendimentoSemEspera2026 a owl:NamedIndividual,
+        oinov:Campanha ;
+    rdfs:label "Atendimento sem Espera — edição 2026"@pt-BR ;
+    oinov:divulgaDesafio oinov:DesafioAtendimento ;
+    oinov:nome "Atendimento sem Espera — edição 2026" .
+
+oinov:Aurora a owl:NamedIndividual,
+        oinov:Organizacao ;
+    rdfs:label "Empresa Aurora"@pt-BR ;
+    oinov:mantemPrograma oinov:AuroraInova ;
+    oinov:nome "Empresa Aurora" .
+
+oinov:DesafioAtendimento a owl:NamedIndividual,
+        oinov:Desafio ;
+    rdfs:label "Reduzir tempo de atendimento"@pt-BR ;
+    oinov:desafioDeOrganizacao oinov:Aurora ;
+    oinov:nome "Reduzir tempo de atendimento" .
+
+oinov:Ana a owl:NamedIndividual,
+        oinov:Colaborador ;
+    rdfs:label "Ana"@pt-BR ;
+    oinov:nome "Ana" ;
+    oinov:pertenceAOrganizacao oinov:Aurora .
+
+oinov:Bruno a owl:NamedIndividual,
+        oinov:Colaborador ;
+    rdfs:label "Bruno"@pt-BR ;
+    oinov:nome "Bruno" ;
+    oinov:pertenceAOrganizacao oinov:Aurora .

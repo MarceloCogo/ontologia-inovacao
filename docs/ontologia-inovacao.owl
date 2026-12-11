@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:oinov="https://purl.org/ontologia-inovacao#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:vann="http://purl.org/vocab/vann/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#descricao">
+    <rdfs:label xml:lang="pt-BR">descrição</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Descrição textual livre de um indivíduo.</rdfs:comment>
+    <rdfs:isDefinedBy>
+      <owl:Ontology rdf:about="https://purl.org/ontologia-inovacao">
+        <rdfs:label xml:lang="pt-BR">Ontologia do Processo de Inovação Corporativa</rdfs:label>
+        <dc:creator>Marcelo Côgo</dc:creator>
+        <dc:title xml:lang="pt-BR">Ontologia do Processo de Inovação Corporativa</dc:title>
+        <dcterms:bibliographicCitation>CÔGO, Marcelo. Ontologia do Processo de Inovação Corporativa. Versão 1.0.0. Vitória: UFES, 2026. Disponível em: https://purl.org/ontologia-inovacao.</dcterms:bibliographicCitation>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-06</dcterms:created>
+        <dcterms:language>pt-BR</dcterms:language>
+        <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-11</dcterms:modified>
+        <dcterms:publisher>Universidade Federal do Espírito Santo (UFES)</dcterms:publisher>
+        <dcterms:source rdf:resource="https://ceur-ws.org/Vol-1301/ontocomodise2014_2.pdf"/>
+        <vann:preferredNamespacePrefix>oinov</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://purl.org/ontologia-inovacao#</vann:preferredNamespaceUri>
+        <rdfs:comment xml:lang="pt-BR">Ontologia operacional em OWL 2 para representar o processo de inovação corporativa no recorte do intraempreendedorismo: programas, campanhas e desafios da organização; ideias propostas por colaboradores; avaliações com critérios e pareceres; decisões de encaminhamento; projetos, soluções, implantações, resultados e medições. Inclui o caso fictício Empresa Aurora como exemplo de instanciação. Desenvolvida com base no SABiO para a disciplina Ontologias e Grafos de Conhecimento (UFES, 2026). Como citar: CÔGO, Marcelo. Ontologia do Processo de Inovação Corporativa. Versão 1.0.0. UFES, 2026. Licença: CC BY 4.0. Repositório: https://github.com/MarceloCogo/ontologia-inovacao.</rdfs:comment>
+        <rdfs:seeAlso rdf:resource="https://github.com/MarceloCogo/ontologia-inovacao"/>
+        <owl:versionIRI rdf:resource="https://purl.org/ontologia-inovacao/1.0.0"/>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+      </owl:Ontology>
+    </rdfs:isDefinedBy>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#dataSolicitacao">
+    <rdfs:label xml:lang="pt-BR">data da solicitação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Data e hora em que o pedido de parecer foi feito.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#SolicitacaoParecer"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#desafioDeOrganizacao">
+    <rdfs:label xml:lang="pt-BR">desafio da organização</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a organização que formulou o desafio.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Desafio"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Organizacao"/>
+  </owl:ObjectProperty>
+  <owl:FunctionalProperty rdf:about="https://purl.org/ontologia-inovacao#participante">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">participante</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica o colaborador de uma participação. Cada participação tem um único participante (propriedade funcional).</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Participacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Colaborador"/>
+  </owl:FunctionalProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#sustentadoPorMedicao">
+    <rdfs:label xml:lang="pt-BR">sustentado por medição</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a medição que sustenta o resultado.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Resultado"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Medicao"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#avaliadorDesignado">
+    <rdfs:label xml:lang="pt-BR">avaliador designado</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Colaborador designado para avaliar a ideia, inclusive antes do registro da avaliação.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Ideia"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Colaborador"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#metricaMedida">
+    <rdfs:label xml:lang="pt-BR">métrica medida</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Descrição da métrica medida.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Medicao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#responsavelPelaImplantacao">
+    <rdfs:label xml:lang="pt-BR">responsável pela implantação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a pessoa responsável pela implantação da solução.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Implantacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Pessoa"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#originouProjeto">
+    <rdfs:label xml:lang="pt-BR">originou projeto</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica o projeto originado a partir da ideia.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Ideia"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#ProjetoInovacao"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#consideraCriterio">
+    <rdfs:label xml:lang="pt-BR">considera critério</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica um critério considerado na avaliação. Uma avaliação pode considerar vários critérios.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Avaliacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#CriterioAvaliacao"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#respondeADesafio">
+    <rdfs:label xml:lang="pt-BR">responde ao desafio</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica o desafio ao qual a ideia responde.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Ideia"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Desafio"/>
+  </owl:ObjectProperty>
+  <owl:FunctionalProperty rdf:about="https://purl.org/ontologia-inovacao#respondeASolicitacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">responde à solicitação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica o pedido ao qual o parecer responde. Cada parecer responde a um único pedido (propriedade funcional).</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Parecer"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#SolicitacaoParecer"/>
+  </owl:FunctionalProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#periodoMedicao">
+    <rdfs:label xml:lang="pt-BR">período da medição</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Período a que a medição se refere.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Medicao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#propostaPor">
+    <rdfs:label xml:lang="pt-BR">proposta por</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica o colaborador que propôs a ideia.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Ideia"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Colaborador"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#temDecisao">
+    <rdfs:label xml:lang="pt-BR">tem decisão</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Liga a ideia às decisões registradas sobre seu encaminhamento.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Ideia"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#DecisaoSobreIdeia"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#valorMedido">
+    <rdfs:label xml:lang="pt-BR">valor medido</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Valor observado para a métrica.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Medicao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#valorPercentual">
+    <rdfs:label xml:lang="pt-BR">valor percentual</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Valor percentual resumido do resultado. O registro detalhado fica na medição associada por sustentadoPorMedicao.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Resultado"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#ParecerIntegracao">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Parecer"/>
+    <rdfs:label xml:lang="pt-BR">Parecer sobre integração</rdfs:label>
+    <oinov:dataEmissao rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-24T14:00:00-03:00</oinov:dataEmissao>
+    <oinov:descricao>A integração é viável se o piloto usar a API de homologação.</oinov:descricao>
+    <oinov:emitidoPor>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#Carla">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Pessoa"/>
+        <rdfs:label xml:lang="pt-BR">Carla</rdfs:label>
+        <oinov:nome>Carla</oinov:nome>
+      </owl:NamedIndividual>
+    </oinov:emitidoPor>
+    <oinov:nome>Parecer sobre integração</oinov:nome>
+    <oinov:respondeASolicitacao>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#PedidoIntegracao">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#SolicitacaoParecer"/>
+        <rdfs:label xml:lang="pt-BR">Solicitação de parecer sobre integração</rdfs:label>
+        <oinov:dataSolicitacao rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-23T09:00:00-03:00</oinov:dataSolicitacao>
+        <oinov:descricao>Como integrar a triagem ao sistema de atendimento?</oinov:descricao>
+        <oinov:dirigidaA rdf:resource="https://purl.org/ontologia-inovacao#Carla"/>
+        <oinov:nome>Solicitação de parecer sobre integração</oinov:nome>
+        <oinov:situacaoPedido>Respondido</oinov:situacaoPedido>
+        <oinov:solicitadaPor rdf:resource="https://purl.org/ontologia-inovacao#Bruno"/>
+      </owl:NamedIndividual>
+    </oinov:respondeASolicitacao>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#solicitadaPor">
+    <rdfs:label xml:lang="pt-BR">solicitada por</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a pessoa que fez o pedido de parecer.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#SolicitacaoParecer"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Pessoa"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#temAvaliacao">
+    <rdfs:label xml:lang="pt-BR">tem avaliação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Liga a ideia às avaliações que recebeu. Inversa de avaliaIdeia.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Ideia"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Avaliacao"/>
+    <owl:inverseOf>
+      <owl:FunctionalProperty rdf:about="https://purl.org/ontologia-inovacao#avaliaIdeia">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+        <rdfs:label xml:lang="pt-BR">avalia ideia</rdfs:label>
+        <rdfs:comment xml:lang="pt-BR">Indica a ideia avaliada. Cada avaliação se refere a uma única ideia (propriedade funcional).</rdfs:comment>
+        <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Avaliacao"/>
+        <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+        <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Ideia"/>
+      </owl:FunctionalProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#temSolicitacaoParecer">
+    <rdfs:label xml:lang="pt-BR">tem solicitação de parecer</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Liga a avaliação aos pedidos de parecer feitos durante ela.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Avaliacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#SolicitacaoParecer"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#dataEmissao">
+    <rdfs:label xml:lang="pt-BR">data de emissão</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Data e hora em que o parecer foi emitido.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Parecer"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#submetidaNaCampanha">
+    <rdfs:label xml:lang="pt-BR">submetida na campanha</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a campanha em que a ideia foi submetida.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Ideia"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Campanha"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#dirigidaA">
+    <rdfs:label xml:lang="pt-BR">dirigida a</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a pessoa a quem o pedido de parecer foi dirigido.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#SolicitacaoParecer"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Pessoa"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#observadoNaImplantacao">
+    <rdfs:label xml:lang="pt-BR">observado na implantação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a implantação em que o resultado foi observado.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Resultado"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Implantacao"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#papelNaParticipacao">
+    <rdfs:label xml:lang="pt-BR">papel na participação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Papel exercido pelo colaborador no projeto.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Participacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Parecerista">
+    <rdfs:label xml:lang="pt-BR">Parecerista</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Pessoa que emitiu ao menos um parecer. Classe definida (Pessoa e inverso de emitidoPor algum Parecer); seus membros são inferidos pelo raciocinador.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="na6e7a6b24e46469d82a8568edf76134bb6">
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Pessoa"/>
+          <owl:Restriction rdf:nodeID="na6e7a6b24e46469d82a8568edf76134bb7">
+            <owl:onProperty>
+              <rdf:Description rdf:nodeID="na6e7a6b24e46469d82a8568edf76134bb8">
+                <owl:inverseOf rdf:resource="https://purl.org/ontologia-inovacao#emitidoPor"/>
+              </rdf:Description>
+            </owl:onProperty>
+            <owl:someValuesFrom rdf:resource="https://purl.org/ontologia-inovacao#Parecer"/>
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#produzResultado">
+    <rdfs:label xml:lang="pt-BR">produz resultado</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica um resultado produzido pelo projeto.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#ProjetoInovacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Resultado"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#colocaEmUso">
+    <rdfs:label xml:lang="pt-BR">coloca em uso</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a solução colocada em uso pela implantação.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Implantacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Solucao"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#desenvolveSolucao">
+    <rdfs:label xml:lang="pt-BR">desenvolve solução</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a solução desenvolvida pelo projeto.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#ProjetoInovacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Solucao"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#temParticipacao">
+    <rdfs:label xml:lang="pt-BR">tem participação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Liga o projeto às participações dos colaboradores.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#ProjetoInovacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Participacao"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#dataEntradaEmUso">
+    <rdfs:label xml:lang="pt-BR">data de entrada em uso</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Data e hora em que a solução entrou em uso.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Implantacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#decisaoConsideraAvaliacao">
+    <rdfs:label xml:lang="pt-BR">decisão considera avaliação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a avaliação considerada na decisão.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#DecisaoSobreIdeia"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Avaliacao"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#situacaoPedido">
+    <rdfs:label xml:lang="pt-BR">situação do pedido</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Situação do pedido de parecer, como Respondido ou Aguardando resposta.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#SolicitacaoParecer"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#divulgaDesafio">
+    <rdfs:label xml:lang="pt-BR">divulga desafio</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica um desafio divulgado pela campanha.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Campanha"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Desafio"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#mantemPrograma">
+    <rdfs:label xml:lang="pt-BR">mantém programa</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica um programa de inovação mantido pela organização.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Organizacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#ProgramaInovacao"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#nome">
+    <rdfs:label xml:lang="pt-BR">nome</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Nome ou título legível de um indivíduo.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#contextoDeUso">
+    <rdfs:label xml:lang="pt-BR">contexto de uso</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Local ou equipe em que a solução foi colocada em uso.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Implantacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#periodoObservado">
+    <rdfs:label xml:lang="pt-BR">período observado</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Período em que o resultado foi observado.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Resultado"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Avaliador">
+    <rdfs:label xml:lang="pt-BR">Avaliador</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Pessoa que realizou ao menos uma avaliação. Classe definida (Pessoa e inverso de avaliacaoPor algum Avaliacao); seus membros são inferidos pelo raciocinador.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="na6e7a6b24e46469d82a8568edf76134bb1">
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Pessoa"/>
+          <owl:Restriction rdf:nodeID="na6e7a6b24e46469d82a8568edf76134bb2">
+            <owl:onProperty>
+              <rdf:Description rdf:nodeID="na6e7a6b24e46469d82a8568edf76134bb3">
+                <owl:inverseOf rdf:resource="https://purl.org/ontologia-inovacao#avaliacaoPor"/>
+              </rdf:Description>
+            </owl:onProperty>
+            <owl:someValuesFrom rdf:resource="https://purl.org/ontologia-inovacao#Avaliacao"/>
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#pertenceAOrganizacao">
+    <rdfs:label xml:lang="pt-BR">pertence à organização</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Vincula o colaborador à organização em que atua.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Colaborador"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Organizacao"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#encaminhamentoDecidido">
+    <rdfs:label xml:lang="pt-BR">encaminhamento decidido</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Encaminhamento decidido para a ideia, como avançar para piloto ou revisar.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#DecisaoSobreIdeia"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#nota">
+    <rdfs:label xml:lang="pt-BR">nota</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Apreciação geral textual da avaliação. Não é uma nota numérica.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Avaliacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#unidadeMedicao">
+    <rdfs:label xml:lang="pt-BR">unidade da medição</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Unidade em que o valor medido é expresso.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Medicao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#promoveCampanha">
+    <rdfs:label xml:lang="pt-BR">promove campanha</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica uma campanha promovida pelo programa de inovação.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#ProgramaInovacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Campanha"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://purl.org/ontologia-inovacao#unidadeResultado">
+    <rdfs:label xml:lang="pt-BR">unidade do resultado</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Unidade em que o valor do resultado é expresso.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Resultado"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:AllDisjointClasses rdf:nodeID="na6e7a6b24e46469d82a8568edf76134bb11">
+    <owl:members rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Organizacao"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Pessoa"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#ProgramaInovacao"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Campanha"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Desafio"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Ideia"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Avaliacao"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#CriterioAvaliacao"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#SolicitacaoParecer"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Parecer"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#DecisaoSobreIdeia"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#ProjetoInovacao"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Participacao"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Solucao"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Implantacao"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Resultado"/>
+      <rdf:Description rdf:about="https://purl.org/ontologia-inovacao#Medicao"/>
+    </owl:members>
+  </owl:AllDisjointClasses>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#ParticipacaoAna">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Participacao"/>
+    <rdfs:label xml:lang="pt-BR">Participação de Ana no piloto de triagem</rdfs:label>
+    <oinov:nome>Participação de Ana no piloto de triagem</oinov:nome>
+    <oinov:papelNaParticipacao>Responsável pela ideia</oinov:papelNaParticipacao>
+    <oinov:participante>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#Ana">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Colaborador"/>
+        <rdfs:label xml:lang="pt-BR">Ana</rdfs:label>
+        <oinov:nome>Ana</oinov:nome>
+        <oinov:pertenceAOrganizacao rdf:resource="https://purl.org/ontologia-inovacao#Aurora"/>
+      </owl:NamedIndividual>
+    </oinov:participante>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#DecisaoPilotoTriagem">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#DecisaoSobreIdeia"/>
+    <rdfs:label xml:lang="pt-BR">Decisão de avançar para o piloto de triagem</rdfs:label>
+    <oinov:decisaoConsideraAvaliacao>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#AvaliacaoViabilidade">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Avaliacao"/>
+        <rdfs:label xml:lang="pt-BR">Avaliação da triagem</rdfs:label>
+        <oinov:avaliaIdeia rdf:resource="https://purl.org/ontologia-inovacao#IdeiaTriagem"/>
+        <oinov:avaliacaoPor rdf:resource="https://purl.org/ontologia-inovacao#Bruno"/>
+        <oinov:consideraCriterio rdf:resource="https://purl.org/ontologia-inovacao#CriterioEsforcoImplantacao"/>
+        <oinov:consideraCriterio rdf:resource="https://purl.org/ontologia-inovacao#CriterioImpactoTempo"/>
+        <oinov:consideraCriterio rdf:resource="https://purl.org/ontologia-inovacao#CriterioViabilidade"/>
+        <oinov:nome>Avaliação da triagem</oinov:nome>
+        <oinov:nota>Viável para piloto</oinov:nota>
+        <oinov:temSolicitacaoParecer rdf:resource="https://purl.org/ontologia-inovacao#PedidoIntegracao"/>
+        <oinov:temSolicitacaoParecer rdf:resource="https://purl.org/ontologia-inovacao#PedidoPrivacidade"/>
+      </owl:NamedIndividual>
+    </oinov:decisaoConsideraAvaliacao>
+    <oinov:encaminhamentoDecidido>Avançar para o piloto</oinov:encaminhamentoDecidido>
+    <oinov:nome>Decisão de avançar para o piloto de triagem</oinov:nome>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#IdeiaPainelFila">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Ideia"/>
+    <rdfs:label xml:lang="pt-BR">Painel de fila de atendimento</rdfs:label>
+    <oinov:avaliadorDesignado rdf:resource="https://purl.org/ontologia-inovacao#Ana"/>
+    <oinov:descricao>Exibir o volume de chamados em espera por equipe.</oinov:descricao>
+    <oinov:nome>Painel de fila de atendimento</oinov:nome>
+    <oinov:propostaPor>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#Bruno">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Colaborador"/>
+        <rdfs:label xml:lang="pt-BR">Bruno</rdfs:label>
+        <oinov:nome>Bruno</oinov:nome>
+        <oinov:pertenceAOrganizacao rdf:resource="https://purl.org/ontologia-inovacao#Aurora"/>
+      </owl:NamedIndividual>
+    </oinov:propostaPor>
+    <oinov:respondeADesafio>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#DesafioAtendimento">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Desafio"/>
+        <rdfs:label xml:lang="pt-BR">Reduzir tempo de atendimento</rdfs:label>
+        <oinov:desafioDeOrganizacao rdf:resource="https://purl.org/ontologia-inovacao#Aurora"/>
+        <oinov:nome>Reduzir tempo de atendimento</oinov:nome>
+      </owl:NamedIndividual>
+    </oinov:respondeADesafio>
+    <oinov:submetidaNaCampanha>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#AtendimentoSemEspera2026">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Campanha"/>
+        <rdfs:label xml:lang="pt-BR">Atendimento sem Espera — edição 2026</rdfs:label>
+        <oinov:divulgaDesafio rdf:resource="https://purl.org/ontologia-inovacao#DesafioAtendimento"/>
+        <oinov:nome>Atendimento sem Espera — edição 2026</oinov:nome>
+      </owl:NamedIndividual>
+    </oinov:submetidaNaCampanha>
+    <oinov:temAvaliacao>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#AvaliacaoPainelFila">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Avaliacao"/>
+        <rdfs:label xml:lang="pt-BR">Avaliação do painel de fila</rdfs:label>
+        <oinov:avaliaIdeia rdf:resource="https://purl.org/ontologia-inovacao#IdeiaPainelFila"/>
+        <oinov:avaliacaoPor rdf:resource="https://purl.org/ontologia-inovacao#Ana"/>
+        <oinov:consideraCriterio rdf:resource="https://purl.org/ontologia-inovacao#CriterioImpactoTempo"/>
+        <oinov:consideraCriterio rdf:resource="https://purl.org/ontologia-inovacao#CriterioQualidadeDados"/>
+        <oinov:consideraCriterio rdf:resource="https://purl.org/ontologia-inovacao#CriterioViabilidade"/>
+        <oinov:nome>Avaliação do painel de fila</oinov:nome>
+        <oinov:nota>Detalhar a atualização dos dados antes de propor um piloto.</oinov:nota>
+      </owl:NamedIndividual>
+    </oinov:temAvaliacao>
+    <oinov:temDecisao>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#DecisaoPainelFila">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#DecisaoSobreIdeia"/>
+        <rdfs:label xml:lang="pt-BR">Decisão de revisar a ideia do painel de fila</rdfs:label>
+        <oinov:decisaoConsideraAvaliacao rdf:resource="https://purl.org/ontologia-inovacao#AvaliacaoPainelFila"/>
+        <oinov:encaminhamentoDecidido>Revisar a ideia</oinov:encaminhamentoDecidido>
+        <oinov:nome>Decisão de revisar a ideia do painel de fila</oinov:nome>
+      </owl:NamedIndividual>
+    </oinov:temDecisao>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Desafio">
+    <rdfs:label xml:lang="pt-BR">Desafio</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Problema ou objetivo divulgado pela organização para orientar a proposição de ideias.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#ImplantacaoVitoria">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Implantacao"/>
+    <rdfs:label xml:lang="pt-BR">Piloto em operação em Vitória</rdfs:label>
+    <oinov:colocaEmUso>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#MotorTriagem">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Solucao"/>
+        <rdfs:label xml:lang="pt-BR">Mecanismo de triagem automática de chamados</rdfs:label>
+        <oinov:nome>Mecanismo de triagem automática de chamados</oinov:nome>
+      </owl:NamedIndividual>
+    </oinov:colocaEmUso>
+    <oinov:contextoDeUso>Equipe de atendimento de Vitória</oinov:contextoDeUso>
+    <oinov:dataEntradaEmUso rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-25T08:00:00-03:00</oinov:dataEntradaEmUso>
+    <oinov:nome>Piloto em operação em Vitória</oinov:nome>
+    <oinov:responsavelPelaImplantacao rdf:resource="https://purl.org/ontologia-inovacao#Bruno"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#Aurora">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Organizacao"/>
+    <rdfs:label xml:lang="pt-BR">Empresa Aurora</rdfs:label>
+    <oinov:mantemPrograma>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#AuroraInova">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#ProgramaInovacao"/>
+        <rdfs:label xml:lang="pt-BR">Aurora Inova</rdfs:label>
+        <oinov:nome>Aurora Inova</oinov:nome>
+        <oinov:promoveCampanha rdf:resource="https://purl.org/ontologia-inovacao#AtendimentoSemEspera2026"/>
+      </owl:NamedIndividual>
+    </oinov:mantemPrograma>
+    <oinov:nome>Empresa Aurora</oinov:nome>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#ProjetoInovacao">
+    <rdfs:label xml:lang="pt-BR">Projeto de inovação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Esforço organizado, originado de uma ideia, para desenvolver uma solução.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Campanha">
+    <rdfs:label xml:lang="pt-BR">Campanha</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Mobilização delimitada para receber propostas em torno de desafios divulgados.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Colaborador">
+    <rdfs:label xml:lang="pt-BR">Colaborador</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Pessoa vinculada à organização que pode propor, avaliar ou desenvolver ideias.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:subClassOf rdf:resource="https://purl.org/ontologia-inovacao#Pessoa"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Medicao">
+    <rdfs:label xml:lang="pt-BR">Medição</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Registro de um valor observado para uma métrica em um período de observação.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#CriterioEsforcoImplantacao">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#CriterioAvaliacao"/>
+    <rdfs:label xml:lang="pt-BR">Esforço de implantação</rdfs:label>
+    <oinov:nome>Esforço de implantação</oinov:nome>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Participacao">
+    <rdfs:label xml:lang="pt-BR">Participação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Vínculo reificado entre um colaborador e um projeto, que registra o papel exercido por ele.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Implantacao">
+    <rdfs:label xml:lang="pt-BR">Implantação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Colocação de uma solução em uso em um contexto determinado.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Ideia">
+    <rdfs:label xml:lang="pt-BR">Ideia</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Proposta apresentada por um colaborador em resposta a um desafio.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#ReducaoTempo">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Resultado"/>
+    <rdfs:label xml:lang="pt-BR">Redução no tempo médio de atendimento</rdfs:label>
+    <oinov:descricao>Redução observada no cenário ilustrativo</oinov:descricao>
+    <oinov:nome>Redução no tempo médio de atendimento</oinov:nome>
+    <oinov:observadoNaImplantacao rdf:resource="https://purl.org/ontologia-inovacao#ImplantacaoVitoria"/>
+    <oinov:periodoObservado>Primeiro dia de operação do piloto, em comparação com o dia útil anterior</oinov:periodoObservado>
+    <oinov:sustentadoPorMedicao>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#MedicaoReducaoTempo">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Medicao"/>
+        <rdfs:label xml:lang="pt-BR">Medição da variação do tempo médio de atendimento</rdfs:label>
+        <rdfs:comment xml:lang="pt-BR">Registro didático baseado no resultado já informado no cenário. O grafo não fornece valores brutos nem fonte de coleta.</rdfs:comment>
+        <oinov:metricaMedida>Redução percentual do tempo médio de atendimento</oinov:metricaMedida>
+        <oinov:nome>Medição da variação do tempo médio de atendimento</oinov:nome>
+        <oinov:periodoMedicao>Primeiro dia de operação do piloto, em comparação com o dia útil anterior</oinov:periodoMedicao>
+        <oinov:unidadeMedicao>%</oinov:unidadeMedicao>
+        <oinov:valorMedido rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.0</oinov:valorMedido>
+      </owl:NamedIndividual>
+    </oinov:sustentadoPorMedicao>
+    <oinov:unidadeResultado>%</oinov:unidadeResultado>
+    <oinov:valorPercentual rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.0</oinov:valorPercentual>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#IdeiaTriagem">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Ideia"/>
+    <rdfs:label xml:lang="pt-BR">Triagem inteligente</rdfs:label>
+    <oinov:avaliadorDesignado rdf:resource="https://purl.org/ontologia-inovacao#Bruno"/>
+    <oinov:descricao>Aplicar triagem automatizada para encaminhar solicitações</oinov:descricao>
+    <oinov:nome>Triagem inteligente</oinov:nome>
+    <oinov:originouProjeto>
+      <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#PilotoTriagem">
+        <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#ProjetoInovacao"/>
+        <rdfs:label xml:lang="pt-BR">Piloto de triagem</rdfs:label>
+        <oinov:desenvolveSolucao rdf:resource="https://purl.org/ontologia-inovacao#MotorTriagem"/>
+        <oinov:nome>Piloto de triagem</oinov:nome>
+        <oinov:produzResultado rdf:resource="https://purl.org/ontologia-inovacao#ReducaoTempo"/>
+        <oinov:temParticipacao rdf:resource="https://purl.org/ontologia-inovacao#ParticipacaoAna"/>
+        <oinov:temParticipacao rdf:resource="https://purl.org/ontologia-inovacao#ParticipacaoBruno"/>
+      </owl:NamedIndividual>
+    </oinov:originouProjeto>
+    <oinov:propostaPor rdf:resource="https://purl.org/ontologia-inovacao#Ana"/>
+    <oinov:respondeADesafio rdf:resource="https://purl.org/ontologia-inovacao#DesafioAtendimento"/>
+    <oinov:submetidaNaCampanha rdf:resource="https://purl.org/ontologia-inovacao#AtendimentoSemEspera2026"/>
+    <oinov:temAvaliacao rdf:resource="https://purl.org/ontologia-inovacao#AvaliacaoViabilidade"/>
+    <oinov:temDecisao rdf:resource="https://purl.org/ontologia-inovacao#DecisaoPilotoTriagem"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#Diego">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Pessoa"/>
+    <rdfs:label xml:lang="pt-BR">Diego</rdfs:label>
+    <oinov:nome>Diego</oinov:nome>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#emitidoPor">
+    <rdfs:label xml:lang="pt-BR">emitido por</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica a pessoa que emitiu o parecer.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Parecer"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Pessoa"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#CriterioImpactoTempo">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#CriterioAvaliacao"/>
+    <rdfs:label xml:lang="pt-BR">Impacto no tempo de atendimento</rdfs:label>
+    <oinov:nome>Impacto no tempo de atendimento</oinov:nome>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#ParticipacaoBruno">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#Participacao"/>
+    <rdfs:label xml:lang="pt-BR">Participação de Bruno no piloto de triagem</rdfs:label>
+    <oinov:nome>Participação de Bruno no piloto de triagem</oinov:nome>
+    <oinov:papelNaParticipacao>Avaliador e apoio técnico</oinov:papelNaParticipacao>
+    <oinov:participante rdf:resource="https://purl.org/ontologia-inovacao#Bruno"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Parecer">
+    <rdfs:label xml:lang="pt-BR">Parecer</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Resposta especializada a uma solicitação de parecer.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#SolicitacaoParecer">
+    <rdfs:label xml:lang="pt-BR">Solicitação de parecer</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Pedido de opinião especializada feito durante uma avaliação.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#ProgramaInovacao">
+    <rdfs:label xml:lang="pt-BR">Programa de inovação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Iniciativa organizacional que dá continuidade às ações de inovação e pode promover campanhas.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#CriterioViabilidade">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#CriterioAvaliacao"/>
+    <rdfs:label xml:lang="pt-BR">Viabilidade técnica</rdfs:label>
+    <oinov:nome>Viabilidade técnica</oinov:nome>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Solucao">
+    <rdfs:label xml:lang="pt-BR">Solução</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Produto, serviço ou processo desenvolvido para uso em resposta a uma necessidade.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#PedidoPrivacidade">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#SolicitacaoParecer"/>
+    <rdfs:label xml:lang="pt-BR">Solicitação de parecer sobre privacidade na ampliação do piloto</rdfs:label>
+    <oinov:dataSolicitacao rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-24T15:00:00-03:00</oinov:dataSolicitacao>
+    <oinov:descricao>Quais dados pessoais devem ser mascarados antes de ampliar o piloto para outras equipes?</oinov:descricao>
+    <oinov:dirigidaA rdf:resource="https://purl.org/ontologia-inovacao#Diego"/>
+    <oinov:nome>Solicitação de parecer sobre privacidade na ampliação do piloto</oinov:nome>
+    <oinov:situacaoPedido>Aguardando resposta</oinov:situacaoPedido>
+    <oinov:solicitadaPor rdf:resource="https://purl.org/ontologia-inovacao#Bruno"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#CriterioAvaliacao">
+    <rdfs:label xml:lang="pt-BR">Critério de avaliação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Aspecto considerado na avaliação de ideias, como viabilidade técnica ou impacto esperado.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://purl.org/ontologia-inovacao#avaliacaoPor">
+    <rdfs:label xml:lang="pt-BR">avaliação realizada por</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Indica o colaborador que realizou a avaliação.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://purl.org/ontologia-inovacao#Avaliacao"/>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+    <rdfs:range rdf:resource="https://purl.org/ontologia-inovacao#Colaborador"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Resultado">
+    <rdfs:label xml:lang="pt-BR">Resultado</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Efeito observado de um projeto, associado à implantação em que foi observado e à medição que o sustenta.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Pessoa">
+    <rdfs:label xml:lang="pt-BR">Pessoa</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Ser humano que participa do processo de inovação, interno ou externo à organização, como um especialista consultado.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Organizacao">
+    <rdfs:label xml:lang="pt-BR">Organização</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Empresa ou instituição em que ocorrem as iniciativas internas de inovação e à qual os colaboradores estão vinculados.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#Avaliacao">
+    <rdfs:label xml:lang="pt-BR">Avaliação</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Registro da apreciação de uma ideia por um colaborador, segundo um ou mais critérios.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://purl.org/ontologia-inovacao#CriterioQualidadeDados">
+    <rdf:type rdf:resource="https://purl.org/ontologia-inovacao#CriterioAvaliacao"/>
+    <rdfs:label xml:lang="pt-BR">Qualidade dos dados</rdfs:label>
+    <oinov:nome>Qualidade dos dados</oinov:nome>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://purl.org/ontologia-inovacao#DecisaoSobreIdeia">
+    <rdfs:label xml:lang="pt-BR">Decisão sobre a ideia</rdfs:label>
+    <rdfs:comment xml:lang="pt-BR">Registro da deliberação sobre o encaminhamento de uma ideia.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://purl.org/ontologia-inovacao"/>
+  </owl:Class>
+</rdf:RDF>

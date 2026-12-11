@@ -1,0 +1,7 @@
+# QC03 — Ideias que originaram projetos e soluções desenvolvidas
+PREFIX oinov: <https://purl.org/ontologia-inovacao#>
+SELECT ?ideia ?nomeIdeia ?projeto ?nomeProjeto ?solucao ?nomeSolucao WHERE {
+  ?ideia a oinov:Ideia ; oinov:nome ?nomeIdeia ; oinov:originouProjeto ?projeto .
+  ?projeto oinov:nome ?nomeProjeto .
+  OPTIONAL { ?projeto oinov:desenvolveSolucao ?solucao . OPTIONAL { ?solucao oinov:nome ?nomeSolucao } }
+}
